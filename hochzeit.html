@@ -1,0 +1,120 @@
+<style>
+    /* 1. إعداد الخلفية المضيئة (السماء/النجوم) */
+    body {
+        margin: 0;
+        padding: 20px;
+        background-color: #050510; /* لون فضائي داكن جداً */
+        /* تأثير تدرج لوني خفيف كأنها سديم */
+        background-image: radial-gradient(circle at center, #1a1a3a 0%, #060612 70%);
+        color: white;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        min-height: 100vh;
+    }
+
+    /* 2. تحسين البطاقات لتتناسب مع الخلفية */
+    .vocab-container {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+        max-width: 800px;
+        margin: 0 auto;
+        direction: ltr;
+    }
+
+    .vocab-card {
+        background: rgba(255, 255, 255, 0.03); /* شفافية أعلى */
+        border-radius: 20px;
+        padding: 25px;
+        /* إطار خفيف جداً */
+        border: 1px solid rgba(255, 255, 255, 0.08); 
+        transition: all 0.4s ease;
+        /* توهج خفيف للبطاقة نفسها */
+        box-shadow: 0 4px 15px rgba(254, 191, 1, 0.5);
+    }
+
+    /* 3. تأثير إضاءة عند وضع الماوس (Hover) */
+    .vocab-card:hover {
+        transform: translateY(-5px);
+        background: rgba(255, 255, 255, 0.06);
+        border-color: rgba(0, 242, 254, 0.5); /* إطار سماوي مضيء */
+        box-shadow: 0 0 20px rgba(0, 242, 254, 0.2); /* توهج خلفي */
+    }
+
+    /* 4. تنسيق النصوص */
+    .vocab-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 15px;
+    }
+
+    .b2-word {
+        color: #ccd137; /* أخضر نيون */
+        font-weight: bold;
+        font-size: 1.3rem;
+        text-shadow: 0 0 10px rgba(76, 209, 55, 0.5); /* توهج النص */
+    }
+
+    .example-box {
+        background: rgba(0, 0, 0, 0.3);
+        padding: 15px;
+        border-radius: 12px;
+        border-right: 3px solid #4cd137; /* إطار جانبي للمثال */
+    }
+
+    .example-de { color: #f6f6f9; font-style: italic; margin-bottom: 8px; }
+    .example-ar { color: #f8f8f9; font-size: 0.95rem; text-align: right; direction: rtl; }
+
+    /* 5. تجاوب الهاتف */
+    @media (max-width: 600px) {
+        body { padding: 10px; }
+        .vocab-card { padding: 15px; }
+        .b2-word { font-size: 1.1rem; }
+    }
+</style>
+
+<div class="vocab-container">
+    
+    <div class="vocab-card" style="border-left-color: #00f2fe;">
+        <div class="vocab-header">
+            <span class="b2-word">_______________________Hochzeit nur zu zweit!________________________</span>
+        </div>
+        <div class="example-box">
+            <div class="example-de">Für Christiane und Olaf Witte ist der Traum vom glücklichsten Tag im Leben endlich Wirklichkeit geworden.
+Vor drei Tagen gaben sich die 29-jährige Bankkauffrau und der 30-jährige Berufsschullehrer aus dem
+hessischen Marburg das Ja-Wort. "Verheiratet zu sein, ist ein unbeschreiblich schönes Gefühl. Wir sind sehr
+glücklich", erzählt Christiane Witte. Auch Olaf Witte schwelgt in Erinnerungen: "Die Hochzeitszeremonie war
+fantastisch. Es war genauso, wie wir es uns vorgestellt und gewünscht haben."
+Es war eine Hochzeit ohne Gäste, nur ein Standesbeamter und ein Fotograf begleiteten das Brautpaar an
+diesem besonderen Tag. Geheiratet wurde weit weg von zu Hause, im 400 Kilometer entfernten Sankt Peter
+Ording an der Nordseeküste. Familie und Freunde waren nicht eingeladen. "Unsere Eltern denken, wir
+würden in Norddeutschland Urlaub machen. Wir hoffen, dass sie nicht allzu sehr enttäuscht sind und unsere
+Entscheidung akzeptieren", gesteht Olaf Witte.
+Was die Hochzeitsfeierlichkeiten und die Flitterwochen gekostet haben? Etwa 1.800 Euro haben die beiden
+für alles eingeplant. Mit ihrem Wunsch, bescheiden zu heiraten, sind Christiane und Olaf Witte nicht allein.
+Während für die Deutschen in vielen Bereichen das Beste gerade gut genug ist, zeigen sie sich beim Thema
+Hochzeit von ihrer sparsamen Seite. Viele Paare wünschen sich statt Feierlichkeiten im großen Stil eine
+Eheschließung im kleinen Kreis ohne großen finanziellen Aufwand. 38 Prozent würden höchstens 5.000 Euro
+für den schönsten Tag ihres Lebens ausgeben. Neun Prozent der Deutschen ist die eigene Hochzeit sogar
+nur bis zu 1.000 Euro wert. Das sind Ergebnisse einer aktuellen Umfrage der CreditPlus Bank AG.
+Indessen genießt Familie Witte vor Ort ihre Hochzeitsreise. Geplant sind Tagesausflüge in die nähere
+Umgebung, romantische Spaziergänge am Strand und Wattwanderungen. Zwei Wochen pures Glück und
+Entspannung – aber ob sich Familie und Freunde wirklich mit den beiden freuen können, wenn sie von ihrer
+Hochzeitsreise zurückkommen?</div>
+            <div class="example-ar"></div>
+        </div>
+    </div>
+
+    <div class="vocab-card" style="border-left-color: #ff00ff;">
+        <div class="vocab-header">
+            <span class="b2-word">3-Problemlösung</span>
+        </div>
+        <div class="example-box">
+            <div class="example-de">Viele Teilnehmerinnen und Teilnehmer aus ihrem Kurs möchten eine Reise in eines der
+deutschsprachigen Länder unternehmen. Sie sollen gemeinsam bei der Planung helfen. Überlegt
+gemeinsam, was ihr tun könnt.</div>
+            <div class="example-ar"></div>
+        </div>
+    </div>
+
+</div>

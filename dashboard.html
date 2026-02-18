@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | اختر وجهتك</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #2a3146; /* نفس لون موقعك الداكن */
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            color: white;
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 40px;
+            color: #f8fafc;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+
+        .choice-wrapper {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* تصميم الأزرار كبطاقات كبيرة */
+        .choice-card {
+            width: 280px;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+        }
+
+       /* --- بطاقة الامتحانات --- */
+.card-exam {
+    background-color: #133609; /* خلفية داكنة خاصة بالبطاقة */
+    border: 2px solid #ffcc00; /* إطار ذهبي واضح منذ البداية */
+    border-radius: 20px;
+    transition: all 0.4s ease;
+}
+
+.card-exam:hover {
+    box-shadow: 0 0 25px rgba(255, 204, 0, 0.5); /* توهج ذهبي عند التحويم */
+    transform: translateY(-10px);
+}
+
+/* --- بطاقة الفيديوهات --- */
+.card-video {
+    background-color: #5a4317; /* خلفية داكنة خاصة بالبطاقة */
+    border: 2px solid #00f2fe; /* إطار سماوي واضح منذ البداية */
+    border-radius: 20px;
+    transition: all 0.4s ease;
+}
+
+.card-video:hover {
+    box-shadow: 0 0 25px rgba(0, 242, 254, 0.5); /* توهج سماوي عند التحويم */
+    transform: translateY(-10px);
+}
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>?Was möchten Sie heute machen</h1>
+
+        <div class="choice-wrapper">
+            
+            <a href="teil.html" class="choice-card card-exam">
+                <div class="icon">👩🏻‍💻</div>
+                <h2>Prüfungsbereich</h2>
+                <p>Testen Sie Ihr B2-Niveau</p>
+            </a>
+
+            <a href="net_video.html" class="choice-card card-video">
+                <div class="icon">🎬 </div>
+                <h2>Videobereich</h2>
+                <p>Schauen und lernen Sie mit Videos </Video></p>
+            </a>
+
+        </div>
+    </div>
+
+</body>
+</html>

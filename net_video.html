@@ -1,0 +1,174 @@
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+    /* الحاوية الرئيسية */
+    .dashboard-container {
+        display: flex;
+        justify-content: center;
+        gap: 25px; /* تقليل المسافة قليلاً لتناسب عدد أكبر من البطاقات */
+        flex-wrap: wrap;
+        padding: 40px;
+        background-color: #0f172a;
+        direction: rtl;
+    }
+
+    /* تصميم البطاقة */
+    .video-card {
+        position: relative;
+        width: 320px; /* حجم متناسق ليسمح بوجود أكثر من بطاقة في السطر */
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(15px);
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        margin-bottom: 20px; /* مسافة من الأسفل عند النزول لسطر جديد */
+    }
+
+    .video-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    /* تأثيرات الإضاءة */
+    .card-news:hover { border-color: #00f2fe; box-shadow: 0 0 25px rgba(0, 242, 254, 0.3); }
+    .card-stories:hover { border-color: #ff00ff; box-shadow: 0 0 25px rgba(255, 0, 255, 0.3); }
+    .card-convos:hover { border-color: #2ecc71; box-shadow: 0 0 25px rgba(46, 204, 113, 0.3); }
+
+    .card-image-wrapper {
+        position: relative;
+        height: 170px;
+    }
+
+    .card-image-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+
+    .play-overlay {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        display: flex; justify-content: center; align-items: center;
+        opacity: 0; transition: 0.3s;
+    }
+
+    .video-card:hover .play-overlay { opacity: 1; }
+    
+    .play-icon-circle {
+        width: 60px; height: 60px;
+        background: rgba(255,255,255,0.2);
+        border: 2px solid white;
+        border-radius: 50%;
+        display: flex; justify-content: center; align-items: center;
+        backdrop-filter: blur(5px);
+    }
+
+    .card-content { padding: 20px; text-align: right; }
+    .card-content h3 { color: #fff; margin: 0 0 10px 0; font-size: 20px; font-weight: bold; }
+    .card-content p { color: #aaa; font-size: 14px; margin-bottom: 20px; line-height: 1.5; min-height: 42px; }
+
+    .tag {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 15px;
+        font-size: 11px;
+        font-weight: bold;
+        border: 1px solid;
+        margin-bottom: 10px;
+    }
+
+    .news-theme { color: #00f2fe; border-color: #00f2fe; background: rgba(0, 242, 254, 0.1); }
+    .story-theme { color: #ff00ff; border-color: #ff00ff; background: rgba(255, 0, 255, 0.1); }
+    .convo-theme { color: #2ecc71; border-color: #2ecc71; background: rgba(46, 204, 113, 0.1); }
+
+    .btn-start {
+        display: block;
+        padding: 12px;
+        text-align: center;
+        color: white;
+        text-decoration: none;
+        border-radius: 10px;
+        font-weight: bold;
+        font-size: 15px;
+        transition: 0.3s;
+    }
+
+    @media (max-width: 768px) {
+        .dashboard-container { padding: 20px; gap: 15px; }
+        .video-card { width: 100%; max-width: 350px; }
+    }
+</style>
+
+<div class="dashboard-container">
+    <div class="video-card card-news">
+        <div class="card-image-wrapper">
+            <img src="https://img.youtube.com/vi/5tVquMZ5Bhw/maxresdefault.jpg">
+            <div class="play-overlay">
+                <div class="play-icon-circle"><span style="font-size: 30px; color: white;">▶</span></div>
+            </div>
+        </div>
+        <div class="card-content">
+            <span class="tag news-theme">Nachrichten | أخبار</span>
+            <h3>Nachrichten: Gewalt_Streik</h3>
+            <p>شاهد النشرة وتعلم المصطلحات الرسمية والقواعد في سياقها الطبيعي.</p>
+            <a class='btn-start' href='Nachricht_Gewalt.html' style='background: #00f2fe; color: #000;'>ابدأ الآن</a>
+        </div>
+    </div>
+
+    <div class="video-card card-stories">
+        <div class="card-image-wrapper">
+            <img src="https://img.youtube.com/vi/iGwhsYxowZk/maxresdefault.jpg">
+            <div class="play-overlay">
+                <div class="play-icon-circle"><span style="font-size: 30px; color: white;">▶</span></div>
+            </div>
+        </div>
+        <div class="card-content">
+            <span class="tag story-theme">Geschichten | قصص</span>
+            <h3>Geschichte: Charlie Chaplin</h3>
+            <p>قصة مشوقة لتحسين الاستماع وفهم السرد للمستوى المتوسط.</p>
+            <a class='btn-start' href='Charlie_Chaplin.html' style='background: #ff00ff;'>ابدأ الآن</a>
+        </div>
+    </div>
+
+     <div class="video-card card-convos">
+        <div class="card-image-wrapper">
+            <img src="https://img.youtube.com/vi/1RM2zEJ_9R8/maxresdefault.jpg">
+            <div class="play-overlay">
+                <div class="play-icon-circle"><span style="font-size: 30px; color: white;">▶</span></div>
+            </div>
+        </div>
+        <div class="card-content">
+            <span class="tag convo-theme">Diskussion : المناقشة</span>
+            <h3>Diskussion : Stadt oder Land </h3>
+            <p>أهم مواضيع النقاش  تعلم صياغة الأفكار بأسلوب أكاديمي صحيح.</p>
+            <a href="Stadt oder Land.html" class="btn-start" style="background: #2ecc71; color: #000;">ابدأ الآن</a>
+        </div>
+    </div>
+
+        <div class="video-card card-convos">
+        <div class="card-image-wrapper">
+            <img src="https://cloudfront-eu-central-1.images.arcpublishing.com/madsack/YQRGQXUQSFGEFHLK7DVIMUJTFQ.jpg">
+            <div class="play-overlay">
+                <div class="play-icon-circle"><span style="font-size: 30px; color: white;">▶</span></div>
+            </div>
+        </div>
+        <div class="card-content">
+            <span class="tag convo-theme">Diskussion : المناقشة</span>
+            <h3>Diskussion : wie entwickelt sich das Rauchen</h3>
+            <p>أهم مواضيع النقاش  تعلم صياغة الأفكار بأسلوب أكاديمي صحيح.</p>
+            <a href="rauchen.video.html" class="btn-start" style="background: #2ecc71; color: #000;">ابدأ الآن</a>
+        </div>
+    </div>
+
+        <div class="video-card card-convos">
+        <div class="card-image-wrapper">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTQZr76Dz744efFQtnA8ZyrC9AAAhiI_UmdA&s">
+            <div class="play-overlay">
+                <div class="play-icon-circle"><span style="font-size: 30px; color: white;">▶</span></div>
+            </div>
+        </div>
+        <div class="card-content">
+            <span class="tag convo-theme">Diskussion : المناقشة</span>
+            <h3>Diskussion : Hochzeit _ Darf man behalten_ Zweisprachigkeit</h3>
+            <p>أهم مواضيع النقاش  تعلم صياغة الأفكار بأسلوب أكاديمي صحيح.</p>
+            <a href="Hochzeit.video.html" class="btn-start" style="background: #2ecc71; color: #000;">ابدأ الآن</a>
+        </div>
+    </div>
+</div>

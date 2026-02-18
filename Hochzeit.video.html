@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>B2 Deutsch Training - YouTube Sync</title>
+    <style>
+        /* تصميم الصفحة */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: #3b2442; 
+            color: white; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            padding: 20px; 
+            margin: 0;
+        }
+
+        .main-container { 
+            background: #070707; 
+            width: 95%; 
+            max-width: 650px; 
+            border-radius: 20px; 
+            overflow: hidden; 
+            box-shadow: 0 10px 40px rgba(2, 255, 19, 0.95); 
+            border: 1px solid #08b9f9; 
+        }
+
+        /* حاوية الفيديو لجعلها متجاوبة مع الموبايل */
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* نسبة 16:9 */
+            height: 0;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* منطقة النص المترجم */
+        #transcript-container {
+            height: 200px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            background: #272626;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .line {
+            display: none; /* الجمل مخفية في البداية */
+            animation: slideIn 0.4s ease-out;
+        }
+
+        .active { display: block !important; }
+
+        .german-text {
+            font-size: 24px;
+            color: #00ffcc;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .arabic-text {
+            font-size: 20px;
+            color: #ffcc00;
+            direction: rtl;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* --- تعديلات الهاتف لضمان ظهور الفيديو بشكل قريب وواضح --- */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px; /* تقليل الحواف الخارجية */
+            }
+
+            .main-container {
+                width: 100%; /* جعل الحاوية تأخذ كامل عرض شاشة الهاتف */
+                max-width: none; /* إلغاء الحد الأقصى في الهاتف */
+                border-radius: 10px; /* تقليل انحناء الزوايا ليناسب الشاشة الصغيرة */
+            }
+
+            #transcript-container {
+                height: auto; /* ترك الارتفاع يتحدد حسب النص */
+                min-height: 150px;
+                padding: 20px 15px;
+            }
+
+            .german-text {
+                font-size: 1.2rem; /* تصغير الخط قليلاً ليناسب العرض */
+                margin-bottom: 10px;
+            }
+
+            .arabic-text {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+
+<body oncontextmenu="return false;" oncopy="return false;" oncut="return false;">
+
+<div class="main-container">
+    <div class="video-wrapper">
+        <div id="player"></div>
+    </div>
+
+    <div id="transcript-container">
+        <div id="transcript-content">
+            
+            <div class="line" data-time="0">
+                <div class="german-text">Hochzeit nur zur zweit</div>
+                <div class="arabic-text"></div>
+            </div>
+
+             <div class="line" data-time="262">
+                <div class="german-text">Darf man behalten</div>
+                <div class="arabic-text"></div>
+            </div>
+
+             <div class="line" data-time="516">
+                <div class="german-text">Zweisprachigkeit</div>
+                <div class="arabic-text"></div>
+            </div>
+</div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+    var player;
+    var lines;
+
+    // وظيفة تشغيل يوتيوب
+    function onYouTubeIframeAPIReady() {
+        player = new YT.Player('player', {
+            videoId: 'b_VR8riIxk0', // استبدل هذا بـ ID الفيديو الخاص بك
+            playerVars: {
+                'autoplay': 0,
+                'rel': 0,
+                'showinfo': 0
+            },
+            events: {
+                'onStateChange': onPlayerStateChange
+            }
+        });
+    }
+
+    function onPlayerStateChange(event) {
+        if (event.data == YT.PlayerState.PLAYING) {
+            lines = document.querySelectorAll('.line');
+            setInterval(updateTranscript, 300); // تحديث المزامنة كل 300 مللي ثانية
+        }
+    }
+
+    function updateTranscript() {
+        if (!player || !player.getCurrentTime) return;
+        
+        var currentTime = player.getCurrentTime();
+        
+        lines.forEach((line, index) => {
+            var lineTime = parseFloat(line.getAttribute('data-time'));
+            var nextLineTime = lines[index + 1] ? parseFloat(lines[index + 1].getAttribute('data-time')) : 99999;
+
+            if (currentTime >= lineTime && currentTime < nextLineTime) {
+                lines.forEach(l => l.classList.remove('active'));
+                line.classList.add('active');
+            }
+        });
+    }
+
+    // حماية إضافية ضد أزرار المطورين F12
+    document.onkeydown = function(e) {
+        if (e.keyCode == 123 || (e.ctrlKey && e.shiftKey && (e.keyCode == 73 || e.keyCode == 74))) {
+            return false;
+        }
+    };
+</script>
+
+</body>
+</html>

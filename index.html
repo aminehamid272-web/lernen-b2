@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="de" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deutschtest - اختبار اللغة الألمانية</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&amp;family=Sora:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-gradient: linear-gradient(135deg, #FF006E 0%, #FB5607 50%, #FFBE0B 100%);
+      --secondary-gradient: linear-gradient(135deg, #8338EC 0%, #3A86FF 100%);
+      --tertiary-gradient: linear-gradient(135deg, #06FFA5 0%, #00D9FF 100%);
+      --dark-bg: #0a0e27;
+      --card-bg: #1a1f3a;
+      --accent1: #FF006E;
+      --accent2: #8338EC;
+      --accent3: #3A86FF;
+      --accent4: #06FFA5;
+      --text-light: #ffffff;
+      --text-muted: #b0b3ff;
+    }
+    
+    * {
+      box-sizing: border-box;
+    }
+    
+    .font-heading {
+      font-family: 'Fredoka', system-ui, sans-serif;
+    }
+    
+    .font-body {
+      font-family: 'Sora', system-ui, sans-serif;
+    }
+    
+    html, body {
+      height: 100%;
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-15px);
+      }
+    }
+    
+    @keyframes glow {
+      0%, 100% {
+        box-shadow: 0 0 10px rgba(255, 0, 110, 0.3);
+      }
+      50% {
+        box-shadow: 0 0 30px rgba(255, 0, 110, 0.6), 0 0 50px rgba(251, 86, 7, 0.3);
+      }
+    }
+    
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    
+    @keyframes pulse-scale {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
+      }
+    }
+    
+    .animate-fade-in-up {
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+    
+    .animate-float {
+      animation: float 4s ease-in-out infinite;
+    }
+    
+    .animate-glow {
+      animation: glow 3s ease-in-out infinite;
+    }
+    
+    .animate-slide-in-right {
+      animation: slideInRight 0.8s ease-out forwards;
+    }
+    
+    .animate-pulse-scale {
+      animation: pulse-scale 2s ease-in-out infinite;
+    }
+    
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+    .delay-400 { animation-delay: 0.4s; }
+    .delay-500 { animation-delay: 0.5s; }
+    
+    .bg-gradient-primary {
+      background: var(--primary-gradient);
+    }
+    
+    .bg-gradient-secondary {
+      background: var(--secondary-gradient);
+    }
+    
+    .bg-gradient-tertiary {
+      background: var(--tertiary-gradient);
+    }
+    
+    .text-gradient {
+      background: var(--primary-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .glass-effect {
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .glow-border {
+      border: 2px solid;
+      border-image: var(--primary-gradient) 1;
+    }
+    
+    .glow-card {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .glow-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, #FF006E 0%, transparent 100%);
+      opacity: 0;
+      transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      filter: drop-shadow(-3px 0 10px rgba(255, 0, 110, 0.8));
+      z-index: 10;
+    }
+    
+    .glow-card::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, #FB5607 0%, transparent 100%);
+      opacity: 0;
+      transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      filter: drop-shadow(3px 0 10px rgba(251, 86, 7, 0.8));
+      z-index: 10;
+    }
+    
+    .glow-card:hover::before,
+    .glow-card:hover::after {
+      opacity: 1;
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-body" style="background: linear-gradient(180deg, #0a0e27 0%, #1a1f3a 50%, #0f1729 100%); color: var(--text-light);">
+  <div id="app-wrapper" class="w-full h-full overflow-auto">
+   <nav class="fixed top-0 left-0 right-0 z-50 glass-effect" style="background: rgba(10, 14, 39, 0.8);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="flex items-center justify-between h-16">
+      <div class="flex items-center gap-3">
+       <div class="w-12 h-12 rounded-xl flex items-center justify-center bg-gradient-primary animate-pulse-scale">
+        <span class="font-heading text-2xl font-bold text-white">D</span>
+       </div><span class="font-heading text-xl font-bold text-gradient">Deutschtest</span>
+      </div>
+      <div class="hidden md:flex items-center gap-8">
+       <a href="#home" class="text-sm font-semibold transition-all hover:text-accent1" style="color: var(--text-muted);">Startseite</a> <a href="#about" class="text-sm font-semibold transition-all hover:text-accent1" style="color: var(--text-muted);">Features</a> <a href="#videos" class="text-sm font-semibold transition-all hover:text-accent1" style="color: var(--text-muted);">Videos</a> <a href="#exam" class="text-sm font-semibold transition-all hover:text-accent1" style="color: var(--text-muted);">Prüfung</a> <a href="#contact" class="text-sm font-semibold transition-all hover:text-accent1" style="color: var(--text-muted);">Kontakt</a> <button id="translate-btn" class="px-4 py-2 rounded-lg font-semibold transition-all hover:scale-110 glass-effect" style="color: var(--text-light); border: 1px solid rgba(6, 255, 165, 0.5); background: rgba(6, 255, 165, 0.1);" onclick="openTranslation()"> 🔤 ترجمة </button> <button id="lang-toggle" class="px-4 py-2 rounded-lg font-semibold transition-all hover:scale-110 glass-effect" style="color: var(--text-light); border: 1px solid rgba(255, 0, 110, 0.5);" onclick="toggleLanguage()"> العربية </button>
+      </div><button class="md:hidden p-2 rounded-lg hover:bg-opacity-20 transition-colors" style="background-color: rgba(255, 0, 110, 0.1);" onclick="toggleMobileMenu()">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+       </svg></button>
+     </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden" style="background: rgba(26, 31, 58, 0.95);">
+     <div class="px-4 py-3 space-y-2">
+      <a href="#home" class="block py-2 px-3 rounded-lg text-sm font-semibold transition-all" style="color: var(--text-muted);">Startseite</a> <a href="#about" class="block py-2 px-3 rounded-lg text-sm font-semibold transition-all" style="color: var(--text-muted);">Features</a> <a href="#videos" class="block py-2 px-3 rounded-lg text-sm font-semibold transition-all" style="color: var(--text-muted);">Videos</a> <a href="#exam" class="block py-2 px-3 rounded-lg text-sm font-semibold transition-all" style="color: var(--text-muted);">Prüfung</a> <a href="#contact" class="block py-2 px-3 rounded-lg text-sm font-semibold transition-all" style="color: var(--text-muted);">Kontakt</a> <button id="translate-btn-mobile" class="w-full px-4 py-2 rounded-lg font-semibold transition-all glass-effect mt-2" style="color: var(--text-light); border: 1px solid rgba(6, 255, 165, 0.5); background: rgba(6, 255, 165, 0.1);" onclick="openTranslation()"> 🔤 ترجمة </button> <button id="lang-toggle-mobile" class="w-full px-4 py-2 rounded-lg font-semibold transition-all glass-effect mt-2" style="color: var(--text-light); border: 1px solid rgba(255, 0, 110, 0.5);" onclick="toggleLanguage()"> العربية </button>
+     </div>
+    </div>
+   </nav>
+   <section id="home" class="relative pt-28 pb-20 md:pt-40 md:pb-32 px-4 overflow-hidden">
+    <div class="absolute top-10 left-0 w-96 h-96 rounded-full opacity-20 blur-3xl animate-float" style="background: linear-gradient(135deg, #FF006E, #FB5607);"></div>
+    <div class="absolute bottom-0 right-0 w-96 h-96 rounded-full opacity-20 blur-3xl animate-float delay-300" style="background: linear-gradient(135deg, #8338EC, #3A86FF);"></div>
+    <div class="absolute top-1/2 left-1/3 w-72 h-72 rounded-full opacity-10 blur-3xl animate-float delay-200" style="background: linear-gradient(135deg, #06FFA5, #00D9FF);"></div>
+    <div class="relative max-w-6xl mx-auto text-center z-10">
+     <div class="animate-fade-in-up opacity-0 mb-4">
+      <span id="badge-text" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold mb-6 glass-effect" style="background: rgba(255, 0, 110, 0.1); color: var(--accent1);"> <span class="w-2 h-2 rounded-full bg-gradient-primary"></span> Jetzt Testen </span>
+     </div>
+     <h1 id="hero-title" class="font-heading text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-tight mb-8 animate-fade-in-up opacity-0 delay-100">Beherrsche <span class="text-gradient">Deutsch</span> wie nie zuvor</h1>
+     <p id="hero-subtitle" class="text-lg sm:text-xl md:text-2xl max-w-3xl mx-auto mb-12 leading-relaxed animate-fade-in-up opacity-0 delay-200" style="color: var(--text-muted);">اختبر مستوى اللغة الألمانية الخاص بك - سريع، سهل وممتع! احصل على نتائجك في دقائق.</p>
+     <div class="flex flex-col sm:flex-row items-center justify-center gap-6 animate-fade-in-up opacity-0 delay-300">
+      <button id="start-btn" class="group relative px-10 py-4 rounded-xl text-lg font-bold text-white shadow-2xl transition-all duration-300 transform hover:scale-110 overflow-hidden" style="background: var(--primary-gradient);" onclick="startExam()">
+       <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity" style="background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);"></div><span id="button-text" class="relative z-10 flex items-center gap-2"> Jetzt Starten 
+        <svg class="w-5 h-5 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg></span> </button> <button id="more-info-btn" class="px-10 py-4 rounded-xl text-lg font-bold transition-all duration-300 hover:scale-105 glass-effect" style="color: var(--text-light); border: 2px solid; border-image: var(--primary-gradient) 1;"> Mehr Info </button>
+     </div>
+     <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mt-20 animate-fade-in-up opacity-0 delay-400">
+      <div class="glass-effect rounded-xl p-6 glow-card hover:scale-110 transition-transform duration-300">
+       <div class="text-3xl md:text-4xl font-bold text-gradient mb-2">
+        50K+
+       </div>
+       <div id="stat-1" class="text-sm" style="color: var(--text-muted);">
+        Teilnehmer
+       </div>
+      </div>
+      <div class="glass-effect rounded-xl p-6 glow-card hover:scale-110 transition-transform duration-300">
+       <div class="text-3xl md:text-4xl font-bold text-gradient mb-2">
+        98%
+       </div>
+       <div id="stat-2" class="text-sm" style="color: var(--text-muted);">
+        Erfolgsrate
+       </div>
+      </div>
+      <div class="glass-effect rounded-xl p-6 glow-card hover:scale-110 transition-transform duration-300">
+       <div class="text-3xl md:text-4xl font-bold text-gradient mb-2">
+        4.9⭐
+       </div>
+       <div id="stat-3" class="text-sm" style="color: var(--text-muted);">
+        Bewertung
+       </div>
+      </div>
+      <div class="glass-effect rounded-xl p-6 glow-card hover:scale-110 transition-transform duration-300">
+       <div class="text-3xl md:text-4xl font-bold text-gradient mb-2">
+        24/7
+       </div>
+       <div id="stat-4" class="text-sm" style="color: var(--text-muted);">
+        Verfügbar
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section id="about" class="py-20 md:py-32 px-4 relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-64 h-64 rounded-full opacity-10 blur-3xl" style="background: var(--secondary-gradient);"></div>
+    <div class="max-w-6xl mx-auto relative z-10">
+     <div class="text-center mb-16">
+      <span id="features-badge" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold mb-4 glass-effect" style="background: rgba(131, 56, 236, 0.1); color: var(--accent2);"> ✨ Features </span>
+      <h2 id="features-title" class="font-heading text-4xl md:text-5xl lg:text-6xl font-bold mb-4" style="color: var(--text-light);">Warum <span class="text-gradient">Deutschtest?</span></h2>
+      <p id="features-desc" class="text-lg max-w-2xl mx-auto" style="color: var(--text-muted);">كل ما تحتاجه للنجاح في اختبار اللغة الألمانية</p>
+     </div>
+     <div class="grid md:grid-cols-3 gap-8">
+      <div class="group glass-effect rounded-2xl p-8 glow-card hover:scale-105 transition-transform duration-300 overflow-hidden relative">
+       <div class="absolute top-0 right-0 w-40 h-40 opacity-10 blur-3xl group-hover:opacity-20 transition-opacity" style="background: linear-gradient(135deg, #FF006E, #FB5607);"></div>
+       <div class="relative z-10">
+        <div class="w-16 h-16 rounded-xl flex items-center justify-center mb-6 bg-gradient-primary">
+         <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+         </svg>
+        </div>
+        <h3 id="f1-title" class="font-heading text-2xl font-bold mb-3" style="color: var(--text-light);">Blitzschnell</h3>
+        <p id="f1-desc" style="color: var(--text-muted);">نتائج فورية بعد الاختبار مباشرة</p>
+       </div>
+      </div>
+      <div class="group glass-effect rounded-2xl p-8 glow-card hover:scale-105 transition-transform duration-300 overflow-hidden relative">
+       <div class="absolute top-0 right-0 w-40 h-40 opacity-10 blur-3xl group-hover:opacity-20 transition-opacity" style="background: linear-gradient(135deg, #8338EC, #3A86FF);"></div>
+       <div class="relative z-10">
+        <div class="w-16 h-16 rounded-xl flex items-center justify-center mb-6 bg-gradient-secondary">
+         <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+         </svg>
+        </div>
+        <h3 id="f2-title" class="font-heading text-2xl font-bold mb-3" style="color: var(--text-light);">Präzise</h3>
+        <p id="f2-desc" style="color: var(--text-muted);">قياس دقيق لمستواك الحقيقي</p>
+       </div>
+      </div>
+      <div class="group glass-effect rounded-2xl p-8 glow-card hover:scale-105 transition-transform duration-300 overflow-hidden relative">
+       <div class="absolute top-0 right-0 w-40 h-40 opacity-10 blur-3xl group-hover:opacity-20 transition-opacity" style="background: linear-gradient(135deg, #06FFA5, #00D9FF);"></div>
+       <div class="relative z-10">
+        <div class="w-16 h-16 rounded-xl flex items-center justify-center mb-6 bg-gradient-tertiary">
+         <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+         </svg>
+        </div>
+        <h3 id="f3-title" class="font-heading text-2xl font-bold mb-3" style="color: var(--text-light);">Interaktiv</h3>
+        <p id="f3-desc" style="color: var(--text-muted);">تجربة اختبار ممتعة وسهلة</p>
+       </div>
+      </div>
+     </div>
+     <div class="grid md:grid-cols-2 gap-8 mt-16">
+      <div class="glass-effect rounded-2xl p-8 glow-card overflow-hidden group hover:scale-105 transition-transform duration-300">
+       <div class="flex items-center justify-between mb-6">
+        <div>
+         <span class="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-gradient-primary mb-3">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728" />
+          </svg></span>
+         <h3 id="listen-title" class="font-heading text-3xl font-bold" style="color: var(--text-light);">Hörverstehen</h3>
+         <p id="listen-time" style="color: var(--text-muted);">45 Minuten</p>
+        </div>
+        <div class="text-6xl opacity-50">
+         🎧
+        </div>
+       </div>
+       <p id="listen-desc" style="color: var(--text-muted);">Trainiere dein Hörverstehen mit echten Dialogen und Texten</p>
+      </div>
+      <div class="glass-effect rounded-2xl p-8 glow-card overflow-hidden group hover:scale-105 transition-transform duration-300">
+       <div class="flex items-center justify-between mb-6">
+        <div>
+         <span class="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-gradient-secondary mb-3">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg></span>
+         <h3 id="read-title" class="font-heading text-3xl font-bold" style="color: var(--text-light);">Leseverstehen</h3>
+         <p id="read-time" style="color: var(--text-muted);">60 Minuten</p>
+        </div>
+        <div class="text-6xl opacity-50">
+         📖
+        </div>
+       </div>
+       <p id="read-desc" style="color: var(--text-muted);">Verstehe komplexe Texte und Artikel in verschiedenen Kontexten</p>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section id="videos" class="py-20 md:py-32 px-4 relative overflow-hidden">
+    <div class="absolute top-0 left-0 w-96 h-96 rounded-full opacity-10 blur-3xl" style="background: var(--tertiary-gradient);"></div>
+    <div class="max-w-6xl mx-auto relative z-10">
+     <div class="text-center">
+      <span id="video-badge" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold mb-4 glass-effect" style="background: rgba(6, 255, 165, 0.1); color: var(--accent4);"> 🎬 Deutsche Videos </span>
+      <h2 id="video-title" class="font-heading text-4xl md:text-5xl lg:text-6xl font-bold mb-8" style="color: var(--text-light);">Lerne mit <span class="text-gradient">echten Videos</span></h2>
+      <p id="video-desc" class="text-lg max-w-2xl mx-auto mb-12" style="color: var(--text-muted);">شاهد فيديوهات ألمانية أصلية مع ترجمة عربية</p><button id="video-btn" class="group relative px-12 py-5 rounded-2xl text-xl font-bold text-white shadow-2xl transition-all duration-300 transform hover:scale-110 overflow-hidden inline-block" style="background: var(--primary-gradient);" onclick="watchVideos()">
+       <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity" style="background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);"></div><span class="relative z-10 flex items-center justify-center gap-3">
+        <svg class="w-7 h-7" fill="currentColor" viewbox="0 0 24 24">
+         <path d="M8 5v14l11-7z" />
+        </svg><span id="video-btn-text">مشاهدة الفيديوهات</span>
+        <svg class="w-6 h-6 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg></span> </button>
+      <div class="grid md:grid-cols-3 gap-6 mt-16">
+       <div class="glass-effect rounded-xl p-6 glow-card hover:scale-105 transition-transform duration-300">
+        <div class="text-4xl mb-3">
+         🎯
+        </div>
+        <h3 id="info-1-title" class="font-heading text-xl font-bold mb-2" style="color: var(--text-light);">المستوى </h3>
+        <p id="info-1-desc" style="color: var(--text-muted);">B2</p>
+       </div>
+       <div class="glass-effect rounded-xl p-6 glow-card hover:scale-105 transition-transform duration-300">
+        <div class="text-4xl mb-3">
+         🌍
+        </div>
+        <h3 id="info-2-title" class="font-heading text-xl font-bold mb-2" style="color: var(--text-light);">محتوى أصلي</h3>
+        <p id="info-2-desc" style="color: var(--text-muted);">فيديوهات حقيقية من ألمانيا</p>
+       </div>
+       <div class="glass-effect rounded-xl p-6 glow-card hover:scale-105 transition-transform duration-300">
+        <div class="text-4xl mb-3">
+         📝
+        </div>
+        <h3 id="info-3-title" class="font-heading text-xl font-bold mb-2" style="color: var(--text-light);">ترجمة عربية</h3>
+        <p id="info-3-desc" style="color: var(--text-muted);">ترجمة كاملة لكل فيديو</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section id="exam" class="py-20 md:py-32 px-4 relative overflow-hidden">
+    <div class="absolute top-1/2 left-0 w-96 h-96 rounded-full opacity-10 blur-3xl" style="background: var(--secondary-gradient);"></div>
+    <div class="max-w-6xl mx-auto relative z-10">
+     <div class="text-center mb-16">
+      <span id="exam-badge" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold mb-4 glass-effect" style="background: rgba(131, 56, 236, 0.1); color: var(--accent2);"> 🚀 Jetzt Testen </span>
+      <h2 id="exam-title" class="font-heading text-4xl md:text-5xl lg:text-6xl font-bold mb-4" style="color: var(--text-light);">Bist du <span class="text-gradient">bereit?</span></h2>
+     </div>
+     <div class="glass-effect rounded-3xl p-10 md:p-16 glow-card overflow-hidden relative group hover:scale-105 transition-transform duration-300">
+      <div class="absolute -top-40 -right-40 w-80 h-80 rounded-full opacity-30 blur-3xl animate-float" style="background: var(--primary-gradient);"></div>
+      <div class="relative z-10 grid md:grid-cols-2 gap-12 items-center">
+       <div>
+        <h3 id="exam-heading" class="font-heading text-4xl font-bold mb-6" style="color: var(--text-light);">Starte jetzt dein Test</h3>
+        <p id="exam-desc" class="text-lg mb-8" style="color: var(--text-muted);">اختبر مستواك في الاستماع والقراءة، احصل على نتائجك فوراً وابدأ رحلة تعلمك</p>
+        <div class="space-y-4 mb-8">
+         <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-gradient-secondary text-white font-bold">✓</span> <span id="benefit-1" style="color: var(--text-muted);">متوافق مع جميع الأجهزة</span>
+         </div>
+         <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-gradient-tertiary text-white font-bold">✓</span> <span id="benefit-2" style="color: var(--text-muted);">نتائج موثوقة ودقيقة</span>
+         </div>
+        </div><button id="exam-btn" class="w-full group px-8 py-4 rounded-xl font-bold text-white shadow-2xl transition-all duration-300" style="background: var(--primary-gradient);" onclick="startExam()"> <span class="flex items-center justify-center gap-2"> <span id="exam-btn-text">Jetzt Beginnen</span>
+          <svg class="w-5 h-5 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg></span> </button>
+       </div>
+       <div class="relative h-96 hidden md:block">
+        <svg class="w-full h-full" viewbox="0 0 400 400" fill="none">
+         <circle cx="200" cy="200" r="180" fill="none" stroke="url(#grad1)" stroke-width="2" opacity="0.3" /> <circle cx="200" cy="200" r="120" fill="none" stroke="url(#grad2)" stroke-width="2" opacity="0.5" /> <g transform="translate(150, 100)">
+          <rect x="20" y="30" width="60" height="70" rx="8" fill="none" stroke="#FF006E" stroke-width="3" />
+          <path d="M20 60 Q10 70 10 90" fill="none" stroke="#FF006E" stroke-width="3" stroke-linecap="round" />
+          <path d="M80 60 Q90 70 90 90" fill="none" stroke="#FB5607" stroke-width="3" stroke-linecap="round" />
+          <circle cx="50" cy="55" r="8" fill="#FFBE0B" />
+         </g> <g transform="translate(150, 250)">
+          <path d="M10 20 L40 20 L40 80 L10 80 Z" fill="none" stroke="#8338EC" stroke-width="3" stroke-linecap="round" />
+          <path d="M40 20 L70 20 L70 80 L40 80 Z" fill="none" stroke="#3A86FF" stroke-width="3" stroke-linecap="round" />
+          <line x1="40" y1="20" x2="40" y2="80" stroke="#06FFA5" stroke-width="2" />
+          <line x1="20" y1="35" x2="35" y2="35" stroke="#06FFA5" stroke-width="2" stroke-linecap="round" />
+          <line x1="20" y1="50" x2="35" y2="50" stroke="#06FFA5" stroke-width="2" stroke-linecap="round" />
+          <line x1="50" y1="35" x2="65" y2="35" stroke="#FF006E" stroke-width="2" stroke-linecap="round" />
+          <line x1="50" y1="50" x2="65" y2="50" stroke="#FF006E" stroke-width="2" stroke-linecap="round" />
+         </g> <defs>
+          <lineargradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+           <stop offset="0%" style="stop-color:#FF006E;stop-opacity:0.3" />
+           <stop offset="100%" style="stop-color:#FB5607;stop-opacity:0.3" />
+          </lineargradient>
+          <lineargradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+           <stop offset="0%" style="stop-color:#8338EC;stop-opacity:0.5" />
+           <stop offset="100%" style="stop-color:#3A86FF;stop-opacity:0.5" />
+          </lineargradient>
+         </defs>
+        </svg>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <footer id="contact" class="py-12 px-4 border-t" style="border-color: rgba(255, 255, 255, 0.1); background: rgba(10, 14, 39, 0.5);">
+    <div class="max-w-6xl mx-auto">
+     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+      <div>
+       <div class="flex items-center gap-2 mb-4">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center bg-gradient-primary">
+         <span class="font-heading text-lg font-bold text-white">D</span>
+        </div><span class="font-heading text-xl font-bold text-gradient">Deutschtest</span>
+       </div>
+       <p id="footer-desc" class="text-sm" style="color: var(--text-muted);">Die beste Plattform zum Testen deines Deutschniveaus</p>
+      </div>
+      <div>
+       <h4 id="footer-links-title" class="font-semibold mb-4" style="color: var(--text-light);">Links</h4>
+       <ul class="space-y-2 text-sm" style="color: var(--text-muted);">
+        <li><a href="#home" class="hover:text-accent1 transition-colors" id="f-home">Startseite</a></li>
+        <li><a href="#about" class="hover:text-accent1 transition-colors" id="f-about">Features</a></li>
+        <li><a href="#videos" class="hover:text-accent1 transition-colors" id="f-videos">Videos</a></li>
+        <li><a href="#exam" class="hover:text-accent1 transition-colors" id="f-exam">Prüfung</a></li>
+        <li><a href="#contact" class="hover:text-accent1 transition-colors" id="f-contact">Kontakt</a></li>
+       </ul>
+      </div>
+      <div>
+       <h4 id="footer-resources-title" class="font-semibold mb-4" style="color: var(--text-light);">Ressourcen</h4>
+       <ul class="space-y-2 text-sm" style="color: var(--text-muted);">
+        <li><a href="#" class="hover:text-accent1 transition-colors" id="f-tips">Tipps &amp; Tricks</a></li>
+        <li><a href="#" class="hover:text-accent1 transition-colors" id="f-vocab">Vokabeln</a></li>
+        <li><a href="#" class="hover:text-accent1 transition-colors" id="f-faq">FAQ</a></li>
+        <li><a href="#" class="hover:text-accent1 transition-colors" id="f-support">Support</a></li>
+       </ul>
+      </div>
+      <div>
+       <h4 id="footer-contact-title" class="font-semibold mb-4" style="color: var(--text-light);">Kontakt</h4>
+       <ul class="space-y-2 text-sm" style="color: var(--text-muted);">
+        <li id="f-email"></li>
+        <li id="f-phone">📱 +212629051899</li>
+        <li id="f-location">📍 Marokko</li>
+       </ul>
+      </div>
+     </div>
+     <div class="pt-8 border-t text-center text-sm" style="border-color: rgba(255, 255, 255, 0.1); color: var(--text-muted);">
+      <p id="footer-copy">© 2026 Deutschtest. Alle Rechte vorbehalten.</p>
+     </div>
+    </div>
+   </footer>
+   <div id="toast" class="fixed bottom-6 right-6 transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+    <div class="flex items-center gap-3 px-6 py-4 rounded-xl shadow-2xl glass-effect">
+     <svg class="w-5 h-5 text-accent4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+     </svg><span id="toast-message" class="font-semibold" style="color: var(--text-light);">Willkommen zum Deutschtest!</span>
+    </div>
+   </div>
+  </div>
+  <script>
+    let currentLanguage = 'de';
+
+    const translations = {
+      de: {
+        'badge-text': 'Jetzt Testen',
+        'hero-title': 'Beherrsche <span class="text-gradient">Deutsch</span> wie nie zuvor',
+        'hero-subtitle': 'Teste dein Deutschniveau - schnell, einfach und unterhaltsam! Erhalte deine Ergebnisse in Minuten.',
+        'button-text': 'Jetzt Starten',
+        'more-info-btn': 'Mehr Info',
+        'stat-1': 'Teilnehmer',
+        'stat-2': 'Erfolgsrate',
+        'stat-3': 'Bewertung',
+        'stat-4': 'Verfügbar',
+        'features-badge': '✨ Features',
+        'features-title': 'Warum <span class="text-gradient">Deutschtest?</span>',
+        'features-desc': 'Alles, was du zum Erfolg im Deutschtest brauchst',
+        'f1-title': 'Blitzschnell',
+        'f1-desc': 'Sofortige Ergebnisse direkt nach dem Test',
+        'f2-title': 'Präzise',
+        'f2-desc': 'Genaue Messung deines echten Niveaus',
+        'f3-title': 'Interaktiv',
+        'f3-desc': 'Unterhaltsame und einfache Testerfahrung',
+        'listen-title': 'Hörverstehen',
+        'listen-time': '45 Minuten',
+        'listen-desc': 'Trainiere dein Hörverstehen mit echten Dialogen und Texten',
+        'read-title': 'Leseverstehen',
+        'read-time': '60 Minuten',
+        'read-desc': 'Verstehe komplexe Texte und Artikel in verschiedenen Kontexten',
+        'video-badge': '🎬 Deutsche Videos',
+        'video-title': 'Lerne mit <span class="text-gradient">echten Videos</span>',
+        'video-desc': 'Schaue echte deutsche Videos mit Untertiteln und Übersetzungen',
+        'video-btn-text': 'Videos Ansehen',
+        'info-1-title': 'Mehrere Niveaus',
+        'info-1-desc': 'Von A1 bis C1',
+        'info-2-title': 'Originales Inhalte',
+        'info-2-desc': 'Echte Videos aus Deutschland',
+        'info-3-title': 'Deutsche Untertitel',
+        'info-3-desc': 'Vollständige Untertitel für jedes Video',
+        'exam-badge': '🚀 Jetzt Testen',
+        'exam-title': 'Bist du <span class="text-gradient">bereit?</span>',
+        'exam-heading': 'Starte jetzt deinen Test',
+        'exam-desc': 'Teste dein Hörverstehen und Leseverstehen, erhalte sofort deine Ergebnisse und beginne deine Lernreise',
+        'benefit-1': 'Kompatibel mit allen Geräten',
+        'benefit-2': 'Zuverlässige und genaue Ergebnisse',
+        'exam-btn-text': 'Jetzt Beginnen',
+        'footer-desc': 'Die beste Plattform zum Testen deines Deutschniveaus',
+        'footer-links-title': 'Links',
+        'footer-resources-title': 'Ressourcen',
+        'footer-contact-title': 'Kontakt',
+        'f-home': 'Startseite',
+        'f-about': 'Features',
+        'f-videos': 'Videos',
+        'f-exam': 'Prüfung',
+        'f-contact': 'Kontakt',
+        'f-tips': 'Tipps & Tricks',
+        'f-vocab': 'Vokabeln',
+        'f-faq': 'FAQ',
+        'f-support': 'Support',
+        'f-email': '📧 support@deutschtest.com',
+        'f-phone': '📱 +49 30 123 456 789',
+        'f-location': '📍 Berlin, Deutschland',
+        'footer-copy': '© 2024 Deutschtest. Alle Rechte vorbehalten.',
+        'lang-toggle': 'العربية',
+        'translate-btn': '🔤 ترجمة'
+      },
+      ar: {
+        'badge-text': 'اختبر الآن',
+        'hero-title': 'أتقن <span class="text-gradient">اللغة الألمانية</span> كما لم تفعل من قبل',
+        'hero-subtitle': 'اختبر مستوى اللغة الألمانية الخاص بك - سريع وسهل وممتع! احصل على نتائجك في دقائق.',
+        'button-text': 'ابدأ الآن',
+        'more-info-btn': 'معلومات إضافية',
+        'stat-1': 'مشارك',
+        'stat-2': 'معدل النجاح',
+        'stat-3': 'التقييم',
+        'stat-4': 'متاح طول الوقت',
+        'features-badge': '✨ الميزات',
+        'features-title': 'لماذا <span class="text-gradient">Deutschtest؟</span>',
+        'features-desc': 'كل ما تحتاجه للنجاح في اختبار اللغة الألمانية',
+        'f1-title': 'سريع جداً',
+        'f1-desc': 'نتائج فورية بعد الاختبار مباشرة',
+        'f2-title': 'دقيق',
+        'f2-desc': 'قياس دقيق لمستواك الحقيقي',
+        'f3-title': 'تفاعلي',
+        'f3-desc': 'تجربة اختبار ممتعة وسهلة',
+        'listen-title': 'الاستماع',
+        'listen-time': '45 دقيقة',
+        'listen-desc': 'مارس مهارات الاستماع من خلال حوارات ونصوص حقيقية',
+        'read-title': 'القراءة',
+        'read-time': '60 دقيقة',
+        'read-desc': 'افهم النصوص المعقدة والمقالات في سياقات مختلفة',
+        'video-badge': '🎬 مقاطع فيديو ألمانية',
+        'video-title': 'تعلم مع <span class="text-gradient">مقاطع فيديو حقيقية</span>',
+        'video-desc': 'شاهد مقاطع فيديو ألمانية أصلية مع ترجمة عربية',
+        'video-btn-text': 'مشاهدة الفيديوهات',
+        'info-1-title': 'مستويات متعددة',
+        'info-1-desc': 'من A1 إلى C1',
+        'info-2-title': 'محتوى أصلي',
+        'info-2-desc': 'فيديوهات حقيقية من ألمانيا',
+        'info-3-title': 'ترجمة عربية',
+        'info-3-desc': 'ترجمة كاملة لكل فيديو',
+        'exam-badge': '🚀 اختبر الآن',
+        'exam-title': 'هل أنت <span class="text-gradient">مستعد؟</span>',
+        'exam-heading': 'ابدأ اختبارك الآن',
+        'exam-desc': 'اختبر مستواك في الاستماع والقراءة، احصل على نتائجك فوراً وابدأ رحلة تعلمك',
+        'benefit-1': 'متوافق مع جميع الأجهزة',
+        'benefit-2': 'نتائج موثوقة ودقيقة',
+        'exam-btn-text': 'ابدأ الآن',
+        'footer-desc': 'أفضل منصة لاختبار مستوى اللغة الألمانية الخاص بك',
+        'footer-links-title': 'روابط',
+        'footer-resources-title': 'موارد',
+        'footer-contact-title': 'اتصل بنا',
+        'f-home': 'الرئيسية',
+        'f-about': 'الميزات',
+        'f-videos': 'الفيديوهات',
+        'f-exam': 'الاختبار',
+        'f-contact': 'الاتصال',
+        'f-tips': 'نصائح وحيل',
+        'f-vocab': 'المفردات',
+        'f-faq': 'الأسئلة الشائعة',
+        'f-support': 'الدعم',
+        'f-email': '📧 support@deutschtest.com',
+        'f-phone': '📱 +49 30 123 456 789',
+        'f-location': '📍 برلين، ألمانيا',
+        'footer-copy': '© 2024 Deutschtest. جميع الحقوق محفوظة.',
+        'lang-toggle': 'Deutsch',
+        'translate-btn': '🔤 Translate'
+      }
+    };
+
+    function toggleLanguage() {
+      currentLanguage = currentLanguage === 'de' ? 'ar' : 'de';
+      updateLanguage();
+      updateLangToggleButtons();
+      document.documentElement.dir = currentLanguage === 'ar' ? 'rtl' : 'ltr';
+    }
+
+    function updateLanguage() {
+      const trans = translations[currentLanguage];
+      Object.keys(trans).forEach(key => {
+        const element = document.getElementById(key);
+        if (element) {
+          element.innerHTML = trans[key];
+        }
+      });
+    }
+
+    function updateLangToggleButtons() {
+      const langToggle = document.getElementById('lang-toggle');
+      const langToggleMobile = document.getElementById('lang-toggle-mobile');
+      const text = translations[currentLanguage]['lang-toggle'];
+      if (langToggle) langToggle.textContent = text;
+      if (langToggleMobile) langToggleMobile.textContent = text;
+    }
+
+    function openTranslation() {
+      // استبدل اسم الملف بالملف الخاص بك
+      window.open('traduction.html', '_blank');
+    }
+
+    const defaultConfig = {
+      hero_title: 'Beherrsche <span class="text-gradient">Deutsch</span> wie nie zuvor',
+      hero_subtitle: 'Teste dein Deutschniveau - schnell, einfach und unterhaltsam!',
+      button_text: 'Jetzt Starten',
+      intro_description: 'Alles, was du zum Erfolg im Deutschtest brauchst'
+    };
+
+    function applyConfig(config) {
+      const heroTitle = document.getElementById('hero-title');
+      const heroSubtitle = document.getElementById('hero-subtitle');
+      const buttonText = document.getElementById('button-text');
+      if (heroTitle) heroTitle.innerHTML = config.hero_title || defaultConfig.hero_title;
+      if (heroSubtitle) heroSubtitle.textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+      if (buttonText) buttonText.textContent = config.button_text || defaultConfig.button_text;
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+     function startExam() {
+  showToast('🎉 جاري الانتقال إلى صفحة الاختبار...');
+  setTimeout(() => {
+    window.location.href = "login.html"; // سينقلك لصفحة الرمز السري
+  }, 1000); // سينتظر ثانية واحدة ثم يفتح الصفحة
+}
+
+    function watchVideos() {
+     showToast('🎬 جاري فتح مكتبة الفيديوهات ...');
+  setTimeout(() => {
+    window.location.href = "net_video.html"; // افترضنا أن ملف البطاقات اسمه هكذا
+  }, 1200);
+}
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toast-message');
+      toastMessage.textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 3500);
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+          document.getElementById('mobile-menu').classList.add('hidden');
+        }
+      });
+    });
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          applyConfig(config);
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['hero_title', config.hero_title || defaultConfig.hero_title],
+          ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
+          ['button_text', config.button_text || defaultConfig.button_text],
+          ['intro_description', config.intro_description || defaultConfig.intro_description]
+        ])
+      });
+    } else {
+      applyConfig(defaultConfig);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateLangToggleButtons();
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9cebf027d695cc6b',t:'MTc3MTIzMzMwMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

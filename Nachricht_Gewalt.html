@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>B2 Deutsch Training - YouTube Sync</title>
+    <style>
+        /* تصميم الصفحة */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: #3b2442; 
+            color: white; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            padding: 20px; 
+            margin: 0;
+        }
+
+        .main-container { 
+            background: #070707; 
+            width: 95%; 
+            max-width: 650px; 
+            border-radius: 20px; 
+            overflow: hidden; 
+            box-shadow: 0 10px 40px rgba(2, 255, 255, 0.888); 
+            border: 1px solid #08b9f9; 
+        }
+
+        /* حاوية الفيديو لجعلها متجاوبة مع الموبايل */
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* نسبة 16:9 */
+            height: 0;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* منطقة النص المترجم */
+        #transcript-container {
+            height: 200px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            background: #272626;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .line {
+            display: none; /* الجمل مخفية في البداية */
+            animation: slideIn 0.4s ease-out;
+        }
+
+        .active { display: block !important; }
+
+        .german-text {
+            font-size: 24px;
+            color: #00ffcc;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .arabic-text {
+            font-size: 20px;
+            color: #ffcc00;
+            direction: rtl;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* --- تعديلات الهاتف لضمان ظهور الفيديو بشكل قريب وواضح --- */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px; /* تقليل الحواف الخارجية */
+            }
+
+            .main-container {
+                width: 100%; /* جعل الحاوية تأخذ كامل عرض شاشة الهاتف */
+                max-width: none; /* إلغاء الحد الأقصى في الهاتف */
+                border-radius: 10px; /* تقليل انحناء الزوايا ليناسب الشاشة الصغيرة */
+            }
+
+            #transcript-container {
+                height: auto; /* ترك الارتفاع يتحدد حسب النص */
+                min-height: 150px;
+                padding: 20px 15px;
+            }
+
+            .german-text {
+                font-size: 1.2rem; /* تصغير الخط قليلاً ليناسب العرض */
+                margin-bottom: 10px;
+            }
+
+            .arabic-text {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+
+<body oncontextmenu="return false;" oncopy="return false;" oncut="return false;">
+
+<div class="main-container">
+    <div class="video-wrapper">
+        <div id="player"></div>
+    </div>
+
+    <div id="transcript-container">
+        <div id="transcript-content">
+            
+            <div class="line" data-time="0">
+                <div class="german-text">"Hallo zusammen! Ich freue mich, dass ihr wieder dabei seid. Ich habe für euch ein Video mit arabischer Übersetzung vorbereitet."</div>
+                <div class="arabic-text">مرحباً جميعاً! يسعدني أنكم هنا مجدداً. لقد أعددت لكم فيديو مع الترجمة بالعربية.</div>
+            </div>
+
+            <div class="line" data-time="10">
+                <div class="german-text">Willkommen zur tagesschau in Einfacher Sprache.</div>
+                <div class="arabic-text">أهلاً بكم في برنامج tagesschau بلغة مبسطة</div>
+            </div>
+
+            <div class="line" data-time="13">
+                <div class="german-text">Ich bin Michail Paweletz und das sind unsere Nachrichten..</div>
+                <div class="arabic-text">أنا ميخائيل بافيليتز وهذه هي أخبارنا.</div>
+            </div>
+
+            <div class="line" data-time="19">
+                <div class="german-text"> Gewalt in Partnerschaften Oft Keine Anzeige.</div>
+                <div class="arabic-text">العنف في العلاقات الزوجية غالباً لا يتم التبليغ عنه.</div>
+            </div>
+
+            <div class="line" data-time="23">
+                <div class="german-text">Öffentlicher Dienst Streik für mehr Geld.</div>
+                <div class="arabic-text">إضراب القطاع العام للمطالبة بزيادة الرواتب.</div>
+            </div>
+
+            <div class="line" data-time="28">
+                <div class="german-text">Kranke Kinder. Hospiz hilft Familien.</div>
+                <div class="arabic-text">الأطفال المرضى. دار الرعاية يساعد العائلات</div>
+            </div>
+
+            <div class="line" data-time="32">
+                <div class="german-text">Olympische Winterspiele. Raimund gewinnt Gold.</div>
+                <div class="arabic-text">الألعاب الأولمبية الشتوية. ريموند يفوز بالميدالية الذهبية.</div>
+            </div>
+
+             <div class="line" data-time="38">
+                <div class="german-text">Und nun zur ersten Nachricht. Gewalt in Partnerschaften, Oft keine Anzeige.</div>
+                <div class="arabic-text">والآن إلى الرسالة الأولى. العنف في العلاقات الزوجية.غالبًا بدون إبلاغ.</div>
+            </div>
+
+            <div class="line" data-time="45">
+                <div class="german-text">Viele Menschen leben in einer Partnerschaft.</div>
+                <div class="arabic-text">الكثير من الناس يعيشون في شراكة.</div>
+            </div>
+
+            <div class="line" data-time="49">
+                <div class="german-text">Das heißt: Zwei Menschen sind zusammen und lieben sich.</div>
+                <div class="arabic-text">هذا يعني: شخصان معاً ويحبّان بعضهما البعض.    </div>
+            </div>
+
+             <div class="line" data-time="54">
+                <div class="german-text">Vielleicht wohnen sie auch zusammen.</div>
+                <div class="arabic-text">ربما يعيشون معًا أيضًا.</div>
+            </div>
+
+            <div class="line" data-time="56">
+                <div class="german-text">Manchmal gibt es aber auch Streit.</div>
+                <div class="arabic-text">أحيانًا يكون هناك شجار |أحيانًا يحصل خلاف    </div>
+            </div>
+
+            <div class="line" data-time="60">
+                <div class="german-text">Manchmal gibt es sogar Gewalt in Partnerschaften.</div>
+                <div class="arabic-text">أحيانًا يكون هناك عنف حتى في العلاقات الزوجية.</div>
+            </div>
+
+            <div class="line" data-time="64">
+                <div class="german-text">Zum Beispiel haut ein Partner den anderen, und tut ihm weh.</div>
+                <div class="arabic-text">على سبيل المثال، يضرب أحد الشريكين الآخر ويتسبب له بالألم.</div>
+            </div>
+
+            <div class="line" data-time="70">
+                <div class="german-text">Wenn das passiert,</div>
+                <div class="arabic-text">إذا حدث ذلك.</div>
+            </div>
+
+            <div class="line" data-time="71">
+                <div class="german-text">dann machen die Menschen nur selten eine Anzeige bei der Polizei.</div>
+                <div class="arabic-text">ثم نادراً ما يقدم الناس بلاغاً للشرطة.</div>
+            </div>
+
+            <div class="line" data-time="77">
+                <div class="german-text">Das ist ein Problem.</div>
+                <div class="arabic-text">هذه مشكلة.</div>
+            </div>
+
+            <div class="line" data-time="80">
+                <div class="german-text">Die Polizei weiß dann nämlich nicht,</div>
+                <div class="arabic-text">الشرطة لا تعرف ذلك بعد</div>
+            </div>
+
+            <div class="line" data-time="82">
+                <div class="german-text">wie oft gibt es Gewalt in Partnerschaften.</div>
+                <div class="arabic-text">كم مرة يحدث العنف في العلاقات الزوجية.</div>
+            </div>
+
+            <div class="line" data-time="87">
+                <div class="german-text">Deshalb hat die Regierung jetzt eine neue Untersuchung gemacht.</div>
+                <div class="arabic-text">لهذا السبب قامت الحكومة الآن بإجراء تحقيق جديد.</div>
+            </div>
+
+            <div class="line" data-time="92">
+                <div class="german-text">Dafür hat sie viele Menschen in Deutschland gefragt:</div>
+                <div class="arabic-text">لهذا الغرض، قامت بسؤال العديد من الأشخاص في ألمانيا:</div>
+            </div>
+
+            <div class="line" data-time="97">
+                <div class="german-text">Haben Sie in einer Partnerschaft schon mal Gewalt erlebt?</div>
+                <div class="arabic-text">هل سبق وأن تعرضتم للعنف في إطار علاقة زوجية أو شراكة؟</div>
+            </div>
+
+            <div class="line" data-time="103">
+                <div class="german-text">Die Untersuchung ist jetzt fertig.</div>
+                <div class="arabic-text">الدراسة أصبحت جاهزة الآن.</div>
+            </div>
+
+            <div class="line" data-time="105">
+                <div class="german-text">Die Ministerin für Familie, Karin Prien,</div>
+                <div class="arabic-text">وزيرة الأسرة، كارين برين،</div>
+            </div>
+
+            <div class="line" data-time="109">
+                <div class="german-text">und der Innenminister Alexander Dobrindt</div>
+                <div class="arabic-text">وزير الداخلية ألكسندر دوبريندت</div>
+            </div>
+
+            <div class="line" data-time="113">
+                <div class="german-text">haben über das Ergebnis gesprochen.</div>
+                <div class="arabic-text">تحدثا عن النتائج.</div>
+            </div>
+
+            <div class="line" data-time="117">
+                <div class="german-text">Dazu zeigen wir jetzt einen Film.</div>
+                <div class="arabic-text">وبهذا الصدد، نعرض لكم الآن فيلماً.</div>
+            </div>
+
+            <div class="line" data-time="122">
+                <div class="german-text">Vor Journalisten sprechen die Minister in Berlin</div>
+                <div class="arabic-text">أمام الصحفيين، يتحدث الوزيران في برلين</div>
+            </div>
+
+            <div class="line" data-time="125">
+                <div class="german-text">über die Untersuchung zur Gewalt in Partnerschaften.</div>
+                <div class="arabic-text">عن الدراسة المتعلقة بالعنف في العلاقات الزوجية والشراكات.</div>
+            </div>
+
+            <div class="line" data-time="129">
+                <div class="german-text">Die Ministerin für Familie Prien sagt:</div>
+                <div class="arabic-text">تقول وزيرة الأسرة برين:</div>
+            </div>
+
+            <div class="line" data-time="133">
+                <div class="german-text">Viele Menschen in Deutschland</div>
+                <div class="arabic-text">كثير من الناس في ألمانيا</div>
+            </div>
+
+            <div class="line" data-time="135">
+                <div class="german-text">haben in einer Partnerschaft schon mal Gewalt erlebt.</div>
+                <div class="arabic-text">مروا بتجربة العنف داخل العلاقة الزوجية.</div>
+            </div>
+
+            <div class="line" data-time="138">
+                <div class="german-text">Zum Beispiel psychische Gewalt, also Gewalt gegen die Seele.</div>
+                <div class="arabic-text">على سبيل المثال، العنف النفسي، أي العنف ضد الروح.</div>
+            </div>
+
+            <div class="line" data-time="145">
+                <div class="german-text">Oder sexuelle Gewalt, bei der der Partner zum Sex gezwungen wird.</div>
+                <div class="arabic-text">أو العنف الجنسي، حيث يتم إجبار الشريك على ممارسة الجنس.</div>
+            </div>
+
+            <div class="line" data-time="150">
+                <div class="german-text">Frauen erleben oft Gewalt in Partnerschaften.</div>
+                <div class="arabic-text">تتعرض النساء غالباً للعنف في العلاقات الزوجية.</div>
+            </div>
+
+            <div class="line" data-time="154">
+                <div class="german-text">Männer erleben Gewalt in Partnerschaften seltener.</div>
+                <div class="arabic-text">يتعرض الرجال للعنف في العلاقات الزوجية بشكل أقل تكراراً.</div>
+            </div>
+
+            <div class="line" data-time="160">
+                <div class="german-text">Ganz oft weiß die Polizei nichts von dieser Gewalt.</div>
+                <div class="arabic-text">غالباً لا تعرف الشرطة شيئاً عن هذا العنف.</div>
+            </div>
+
+            <div class="line" data-time="163">
+                <div class="german-text">Nur wenige Menschen machen nämlich eine Anzeige bei der Polizei.</div>
+                <div class="arabic-text">إذ أن قلة قليلة من الناس هم من يقدمون بلاغاً لدى الشرطة.</div>
+            </div>
+
+            <div class="line" data-time="169">
+                <div class="german-text">Innenminister Dobrindt sagt:</div>
+                <div class="arabic-text">يقول وزير الداخلية دوبريندت:</div>
+            </div>
+
+            <div class="line" data-time="172">
+                <div class="german-text">Gewalt in Partnerschaften gibt es sehr oft.</div>
+                <div class="arabic-text">العنف في العلاقات الزوجية موجود بكثرة.</div>
+            </div>
+
+            <div class="line" data-time="176">
+                <div class="german-text">Wenn die Polizei davon nichts weiß, dann ist das ein Problem.</div>
+                <div class="arabic-text">عندما لا تعلم الشرطة بذلك، فهذه مشكلة.</div>
+            </div>
+
+            <div class="line" data-time="180">
+                <div class="german-text">Deswegen haben wir diese Untersuchung gemacht.</div>
+                <div class="arabic-text">لهذا السبب قمنا بإجراء هذه الدراسة.</div>
+            </div>
+
+            <div class="line" data-time="184">
+                <div class="german-text">Von dem Ergebnis waren viele überrascht.</div>
+                <div class="arabic-text">فوجئ الكثيرون بالنتائج.</div>
+            </div>
+
+            <div class="line" data-time="188">
+                <div class="german-text">Mit so vielen Fällen von Gewalt habe ich nicht gerechnet.</div>
+                <div class="arabic-text">لم أتوقع هذا العدد الكبير من حالات العنف.</div>
+            </div>
+
+            <div class="line" data-time="191">
+                <div class="german-text">Dagegen müssen wir etwas tun.</div>
+                <div class="arabic-text">يجب علينا فعل شيء حيال ذلك.</div>
+            </div>
+
+            <div class="line" data-time="196">
+                <div class="german-text">Und nun zur nächsten Nachricht.</div>
+                <div class="arabic-text">والآن ننتقل إلى الخبر التالي.</div>
+            </div>
+
+            <div class="line" data-time="198">
+                <div class="german-text">Öffentlicher Dienst Streik für mehr Geld.</div>
+                <div class="arabic-text">إضراب الخدمة العامة من أجل المزيد من المال.</div>
+            </div>
+
+            <div class="line" data-time="203">
+                <div class="german-text">Wenn Menschen im öffentlichen Dienst arbeiten,</div>
+                <div class="arabic-text">عندما يعمل الأشخاص في الخدمة العامة،</div>
+            </div>
+
+            <div class="line" data-time="207">
+                <div class="german-text">dann arbeiten sie für den Staat.</div>
+                <div class="arabic-text">فإنهم يعملون لصالح الدولة.</div>
+            </div>
+
+            <div class="line" data-time="210">
+                <div class="german-text">Zum Beispiel in Schulen,</div>
+                <div class="arabic-text">على سبيل المثال في المدارس،</div>
+            </div>
+
+            <div class="line" data-time="212">
+                <div class="german-text">bei der Polizei oder in Krankenhäusern.</div>
+                <div class="arabic-text">في الشرطة أو في المستشفيات.</div>
+            </div>
+
+            <div class="line" data-time="216">
+                <div class="german-text">Im öffentlichen Dienst gibt es heute einen großen Streik.</div>
+                <div class="arabic-text">يوجد اليوم إضراب كبير في الخدمة العامة.</div>
+            </div>
+
+            <div class="line" data-time="221">
+                <div class="german-text">Das heißt: Viele Menschen arbeiten nicht.</div>
+                <div class="arabic-text">هذا يعني: أن الكثير من الناس لا يعملون.</div>
+            </div>
+
+            <div class="line" data-time="224">
+                <div class="german-text">So wie die Menschen auf dem Bild.</div>
+                <div class="arabic-text">تماماً مثل الأشخاص الموجودين في الصورة.</div>
+            </div>
+
+            <div class="line" data-time="228">
+                <div class="german-text">Sie wollen nämlich mehr Geld für ihre Arbeit.</div>
+                <div class="arabic-text">لأنهم يريدون المزيد من المال مقابل عملهم.</div>
+            </div>
+
+            <div class="line" data-time="230">
+                <div class="german-text">Für viele Menschen ist der Streik ein Problem.</div>
+                <div class="arabic-text">بالنسبة للكثير من الناس، يعتبر الإضراب مشكلة.</div>
+            </div>
+
+            <div class="line" data-time="235">
+                <div class="german-text">Einige Schulen sind nämlich heute geschlossen.</div>
+                <div class="arabic-text">إذ أن بعض المدارس مغلقة اليوم.</div>
+            </div>
+
+            <div class="line" data-time="239">
+                <div class="german-text">Und Krankenhäuser müssen Termine verschieben.</div>
+                <div class="arabic-text">والمستشفيات يجب عليها تأجيل المواعيد.</div>
+            </div>
+
+            <div class="line" data-time="243">
+                <div class="german-text">Zum Beispiel für kleinere Operationen.</div>
+                <div class="arabic-text">على سبيل المثال للعمليات الجراحية الصغيرة.</div>
+            </div>
+
+            <div class="line" data-time="246">
+                <div class="german-text">Morgen sprechen die Arbeitgeber mit den Gewerkschaften.</div>
+                <div class="arabic-text">غداً يتحدث أصحاب العمل مع النقابات.</div>
+            </div>
+
+            <div class="line" data-time="250">
+                <div class="german-text">Die Gewerkschaften</div>
+                <div class="arabic-text">النقابات</div>
+            </div>
+
+            <div class="line" data-time="251">
+                <div class="german-text">kümmern sich um die Mitarbeiter im öffentlichen Dienst.</div>
+                <div class="arabic-text">تعتني بالموظفين في الخدمة العامة.</div>
+            </div>
+
+            <div class="line" data-time="257">
+                <div class="german-text">Die Arbeitgeber und die Gewerkschaften</div>
+                <div class="arabic-text">أصحاب العمل والنقابات</div>
+            </div>
+
+            <div class="line" data-time="259">
+                <div class="german-text">wollen dann eine Lösung finden.</div>
+                <div class="arabic-text">يريدون حينها إيجاد حل.</div>
+            </div>
+
+            <div class="line" data-time="263">
+                <div class="german-text">Und nun zur nächsten Nachricht.</div>
+                <div class="arabic-text">والآن ننتقل إلى الخبر التالي.</div>
+            </div>
+
+            <div class="line" data-time="266">
+                <div class="german-text">kranke Kinder : Hospiz hilft Familien.</div>
+                <div class="arabic-text">الأطفال المرضى : المأوى يساعد العائلات</div>
+            </div>
+
+            <div class="line" data-time="271">
+                <div class="german-text">Wenn Menschen sehr krank sind und bald sterben,</div>
+                <div class="arabic-text">عندما يكون الأشخاص مرضى جداً ويقتربون من الوفاة،</div>
+            </div>
+
+            <div class="line" data-time="275">
+                <div class="german-text">dann kommen sie oft in ein Hospiz.</div>
+                <div class="arabic-text">فإنهم غالباً ما ينتقلون إلى دار رعاية المحتضرين (Hospiz).</div>
+            </div>
+
+            <div class="line" data-time="278">
+                <div class="german-text">Ein Hospiz ist so ähnlich wie ein Pflegeheim.</div>
+                <div class="arabic-text">هذه الدار تشبه إلى حد كبير دار رعاية المسنين.</div>
+            </div>
+
+            <div class="line" data-time="283">
+                <div class="german-text">In einem Hospiz kümmern sich die Mitarbeiter um die kranken Menschen.</div>
+                <div class="arabic-text">في هذه الدار، يعتني الموظفون بالأشخاص المرضى.</div>
+            </div>
+
+            <div class="line" data-time="288">
+                <div class="german-text">Zum Beispiel um alte Menschen.</div>
+                <div class="arabic-text">على سبيل المثال كبار السن.</div>
+            </div>
+
+            <div class="line" data-time="291">
+                <div class="german-text">Aber auch um sehr kranke Kinder.</div>
+                <div class="arabic-text">وأيضاً الأطفال المرضى جداً.</div>
+            </div>
+
+            <div class="line" data-time="295">
+                <div class="german-text">Die Mitarbeiter von einem Hospiz haben aber auch noch andere Aufgaben.</div>
+                <div class="arabic-text">لكن لدى موظفي دار الرعاية مهام أخرى أيضاً.</div>
+            </div>
+
+            <div class="line" data-time="300">
+                <div class="german-text">Wenn Familien sehr kranke Kinder haben,</div>
+                <div class="arabic-text">عندما يكون لدى العائلات أطفال مرضى جداً،</div>
+            </div>
+
+            <div class="line" data-time="304">
+                <div class="german-text">dann fahren die Hospiz-Mitarbeiter auch zu den Familien nach Hause.</div>
+                <div class="arabic-text">فإن موظفي الدار يذهبون أيضاً إلى منازل تلك العائلات.</div>
+            </div>
+
+            <div class="line" data-time="310">
+                <div class="german-text">Dort helfen sie der Familie dann bei vielen Aufgaben.</div>
+                <div class="arabic-text">وهناك يساعدون العائلة في الكثير من المهام.</div>
+            </div>
+
+            <div class="line" data-time="315">
+                <div class="german-text">Dann können sich die Familien besser um ihre kranken Kinder kümmern.</div>
+                <div class="arabic-text">بذلك تستطيع العائلات الاعتناء بأطفالهم المرضى بشكل أفضل.</div>
+            </div>
+
+            <div class="line" data-time="320">
+                <div class="german-text">Dazu zeigen wir jetzt einen Film.</div>
+                <div class="arabic-text">وبهذا الصدد، نعرض لكم الآن فيلماً.</div>
+            </div>
+
+            <div class="line" data-time="324">
+                <div class="german-text">Das ist Luisa.</div>
+                <div class="arabic-text">هذه هي لويزا.</div>
+            </div>
+
+            <div class="line" data-time="326">
+                <div class="german-text">Obwohl Luisa gesund ist, bekommt sie oft Besuch von einer Frau vom Hospiz.</div>
+                <div class="arabic-text">على الرغم من أن لويزا بصحة جيدة، إلا أنها تتلقى زيارات متكررة من موظفة في دار الرعاية.</div>
+            </div>
+
+            <div class="line" data-time="332">
+                <div class="german-text">Die Frau hilft ihr zum Beispiel bei den Hausaufgaben.</div>
+                <div class="arabic-text">تساعدها الموظفة، على سبيل المثال، في أداء الواجبات المدرسية.</div>
+            </div>
+
+            <div class="line" data-time="336">
+                <div class="german-text">Sie sagt:</div>
+                <div class="arabic-text">هي تقول:</div>
+            </div>
+
+            <div class="line" data-time="337">
+                <div class="german-text">Ich komme jede Woche für ein paar Stunden und helfe Luisa.</div>
+                <div class="arabic-text">آتي كل أسبوع لبضع ساعات وأقوم بمساعدة لويزا.</div>
+            </div>
+
+            <div class="line" data-time="342">
+                <div class="german-text">Damit unterstützt die Frau vom Hospiz die Familie.</div>
+                <div class="arabic-text">بهذا الشكل، تقوم موظفة دار الرعاية بدعم العائلة.</div>
+            </div>
+
+            <div class="line" data-time="346">
+                <div class="german-text">Luisa hat nämlich zwei sehr kranke Schwestern.</div>
+                <div class="arabic-text">إذ أن لدى لويزا أختان مريضتان جداً.</div>
+            </div>
+
+            <div class="line" data-time="350">
+                <div class="german-text">Wenn die Eltern von der Arbeit kommen,</div>
+                <div class="arabic-text">عندما يعود الوالدان من العمل،</div>
+            </div>
+
+            <div class="line" data-time="353">
+                <div class="german-text">dann müssen sie sich erst mal um die beiden kranken Kinder kümmern.</div>
+                <div class="arabic-text">يتعين عليهما أولاً الاعتناء بالطفلتين المريضتين.</div>
+            </div>
+
+            <div class="line" data-time="357">
+                <div class="german-text">Das braucht viel Zeit.</div>
+                <div class="arabic-text">وهذا يتطلب الكثير من الوقت.</div>
+            </div>
+
+            <div class="line" data-time="361">
+                <div class="german-text">Der Vater sagt: Die beiden Kinder können nicht alleine spielen.</div>
+                <div class="arabic-text">يقول الأب: لا تستطيع الطفلتان اللعب بمفردهما.</div>
+            </div>
+
+            <div class="line" data-time="366">
+                <div class="german-text">Deswegen müssen wir uns sehr doll um sie kümmern.</div>
+                <div class="arabic-text">لذلك يجب علينا الاعتناء بهما بشكل مكثف للغاية.</div>
+            </div>
+
+            <div class="line" data-time="371">
+                <div class="german-text">Die Mama sagt: Ich finde die Hilfe vom Hospiz sehr schön.</div>
+                <div class="arabic-text">تقول الأم: أجد مساعدة دار الرعاية أمراً رائعاً جداً.</div>
+            </div>
+
+            <div class="line" data-time="376">
+                <div class="german-text">Die Hospiz-Mitarbeiter</div>
+                <div class="arabic-text">موظفو دار الرعاية</div>
+            </div>
+
+            <div class="line" data-time="377">
+                <div class="german-text">kommen regelmäßig mit dem Auto bei der Familie vorbei.</div>
+                <div class="arabic-text">يأتون بانتظام بالسيارة لزيارة العائلة.</div>
+            </div>
+
+            <div class="line" data-time="382">
+                <div class="german-text">Dann schauen sie: Wie können wir der Familie helfen?</div>
+                <div class="arabic-text">ثم يتحققون من كيفية تقديم المساعدة للعائلة.</div>
+            </div>
+
+            <div class="line" data-time="386">
+                <div class="german-text">Diese Mitarbeiterin sagt:</div>
+                <div class="arabic-text">تقول هذه الموظفة:</div>
+            </div>
+
+            <div class="line" data-time="388">
+                <div class="german-text">Wir wissen nicht, wann die Kinder sterben.</div>
+                <div class="arabic-text">نحن لا نعرف متى ستتوفى الطفلتان.</div>
+            </div>
+
+            <div class="line" data-time="391">
+                <div class="german-text">Wir wissen nur, sie sind sehr krank.</div>
+                <div class="arabic-text">كل ما نعرفه هو أنهما مريضتان جداً.</div>
+            </div>
+
+            <div class="line" data-time="394">
+                <div class="german-text">Durch die Arbeit vom Hospiz entlasten wir die Familie.</div>
+                <div class="arabic-text">من خلال عمل دار الرعاية، نحن نخفف العبء عن العائلة.</div>
+            </div>
+
+            <div class="line" data-time="398">
+                <div class="german-text">Deshalb können die Eltern jetzt.</div>
+                <div class="arabic-text">لذلك يمكن للوالدين الآن.</div>
+            </div>
+
+            <div class="line" data-time="400">
+                <div class="german-text">einen Spaziergang mit ihren zwei Töchtern machen.</div>
+                <div class="arabic-text">القيام بنزهة مشياً على الأقدام مع ابنتيهما.</div>
+            </div>
+
+            <div class="line" data-time="404">
+                <div class="german-text">Und die Zeit mit den Kindern genießen.</div>
+                <div class="arabic-text">والاستمتاع بالوقت مع الأطفال.</div>
+            </div>
+
+            <div class="line" data-time="408">
+                <div class="german-text">Und nun zur nächsten Nachricht.</div>
+                <div class="arabic-text">والآن ننتقل إلى الخبر التالي.</div>
+            </div>
+
+            <div class="line" data-time="410">
+                <div class="german-text">Olympische Winterspiele. Raimund gewinnt Gold.</div>
+                <div class="arabic-text">الألعاب الأولمبية الشتوية. ريموند يفوز بالميدالية الذهبية.</div>
+            </div>
+
+            <div class="line" data-time="415">
+            <div class="german-text">Der Mann auf dem Foto ist Philipp Raimund.</div>
+            <div class="arabic-text">الرجل في الصورة هو فيليب رايموند.</div>
+        </div>
+
+        <div class="line" data-time="419">
+            <div class="german-text">Er freut sich über seine Goldmedaille.</div>
+            <div class="arabic-text">إنه سعيد بميداليته الذهبية.</div>
+        </div>
+
+        <div class="line" data-time="422">
+            <div class="german-text">Die hat er nämlich bei den Olympischen Winterspielen gewonnen.</div>
+            <div class="arabic-text">لقد فاز بها في دورة الألعاب الأولمبية الشتوية.</div>
+        </div>
+
+        <div class="line" data-time="427">
+            <div class="german-text">Das sind Wettkämpfe im Sport.</div>
+            <div class="arabic-text">هذه مسابقات رياضية.</div>
+        </div>
+
+        <div class="line" data-time="430">
+            <div class="german-text">Viele Sportler aus der ganzen Welt machen dabei mit.</div>
+            <div class="arabic-text">يشارك فيها العديد من الرياضيين من جميع أنحاء العالم.</div>
+        </div>
+
+        <div class="line" data-time="434">
+            <div class="german-text">Raimund ist für Deutschland bei den Olympischen Winterspielen.</div>
+            <div class="arabic-text">رايموند يمثل ألمانيا في الألعاب الأولمبية الشتوية.</div>
+        </div>
+
+        <div class="line" data-time="439">
+            <div class="german-text">Er hat seine Goldmedaille im Skispringen gewonnen.</div>
+            <div class="arabic-text">فاز بميداليته الذهبية في القفز التزلجي.</div>
+        </div>
+
+        <div class="line" data-time="443">
+            <div class="german-text">Dabei fahren die Sportler auf Skiern schnell nach unten</div>
+            <div class="arabic-text">حيث يتزلج الرياضيون بسرعة إلى الأسفل،</div>
+        </div>
+
+        <div class="line" data-time="448">
+            <div class="german-text">und springen dann weit durch die Luft.</div>
+            <div class="arabic-text">ثم يقفزون مسافة طويلة في الهواء.</div>
+        </div>
+
+        <div class="line" data-time="450">
+            <div class="german-text">Raimund hat den besten Sprung gemacht.</div>
+            <div class="arabic-text">حقق رايموند أفضل قفزة.</div>
+        </div>
+
+        <div class="line" data-time="453">
+            <div class="german-text">Das war für viele Menschen eine Überraschung.</div>
+            <div class="arabic-text">كان ذلك مفاجأة للكثير من الناس.</div>
+        </div>
+
+        <div class="line" data-time="457">
+            <div class="german-text">Raimund hat nämlich noch nie eine Goldmedaille gewonnen.</div>
+            <div class="arabic-text">لأن رايموند لم يسبق له أن فاز بميدالية ذهبية.</div>
+        </div>
+
+        <div class="line" data-time="462">
+            <div class="german-text">Die Olympischen Winterspiele gehen noch weiter</div>
+            <div class="arabic-text">الألعاب الأولمبية الشتوية مستمرة،</div>
+        </div>
+
+        <div class="line" data-time="466">
+            <div class="german-text">und vielleicht gewinnen dann noch mehr deutsche Sportler eine Medaille.</div>
+            <div class="arabic-text">وربما يفوز المزيد من الرياضيين الألمان بميدالية.</div>
+        </div>
+
+        <div class="line" data-time="472">
+            <div class="german-text">Und das waren unsere Nachrichten.</div>
+            <div class="arabic-text">وكانت هذه أخبارنا.</div>
+        </div>
+
+        <div class="line" data-time="475">
+                <div class="german-text"> Gewalt in Partnerschaften Oft Keine Anzeige.</div>
+                <div class="arabic-text">العنف في العلاقات الزوجية غالباً لا يتم التبليغ عنه.</div>
+            </div>
+
+            <div class="line" data-time="480">
+                <div class="german-text">Öffentlicher Dienst Streik für mehr Geld.</div>
+                <div class="arabic-text">إضراب القطاع العام للمطالبة بزيادة الرواتب.</div>
+            </div>
+
+            <div class="line" data-time="483">
+                <div class="german-text">Kranke Kinder. Hospiz hilft Familien.</div>
+                <div class="arabic-text">الأطفال المرضى. دار الرعاية يساعد العائلات</div>
+            </div>
+
+            <div class="line" data-time="488">
+                <div class="german-text">Olympische Winterspiele. Raimund gewinnt Gold.</div>
+                <div class="arabic-text">الألعاب الأولمبية الشتوية. ريموند يفوز بالميدالية الذهبية.</div>
+            </div>
+
+        <div class="line" data-time="493">
+            <div class="german-text">Und jetzt kommt das Wetter.</div>
+            <div class="arabic-text">والآن ننتقل إلى الطقس.</div>
+        </div>
+
+        <div class="line" data-time="496">
+            <div class="german-text">Überall in Deutschland</div>
+            <div class="arabic-text">في جميع أنحاء ألمانيا،</div>
+        </div>
+
+        <div class="line" data-time="498">
+            <div class="german-text">gibt es viele Wolken und manchmal auch Regen.</div>
+            <div class="arabic-text">هناك الكثير من الغيوم وأحياناً المطر.</div>
+        </div>
+
+        <div class="line" data-time="501">
+            <div class="german-text">Ganz oben im Norden gibt es auch Schnee.</div>
+            <div class="arabic-text">في أقصى الشمال يوجد أيضاً ثلج.</div>
+        </div>
+
+        <div class="line" data-time="503">
+            <div class="german-text">Unten im Süden gibt es sehr viel Wind.</div>
+            <div class="arabic-text">وفي الجنوب توجد رياح قوية جداً.</div>
+        </div>
+
+        <div class="line" data-time="507">
+            <div class="german-text">Es werden 1 bis 14 Grad.</div>
+            <div class="arabic-text">ستتراوح درجات الحرارة بين 1 و14 درجة.</div>
+        </div>
+
+        <div class="line" data-time="511">
+            <div class="german-text">Das war die tagesschau in Einfacher Sprache.</div>
+            <div class="arabic-text">كانت هذه نشرة الأخبار باللغة المبسطة.</div>
+        </div>
+
+        <div class="line" data-time="514">
+            <div class="german-text">Tschüss, bis zum nächsten Mal.</div>
+            <div class="arabic-text">إلى اللقاء، نلتقي في المرة القادمة.</div>
+        </div>
+</div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+    var player;
+    var lines;
+
+    // وظيفة تشغيل يوتيوب
+    function onYouTubeIframeAPIReady() {
+        player = new YT.Player('player', {
+            videoId: '5tVquMZ5Bhw', // استبدل هذا بـ ID الفيديو الخاص بك
+            playerVars: {
+                'autoplay': 0,
+                'rel': 0,
+                'showinfo': 0
+            },
+            events: {
+                'onStateChange': onPlayerStateChange
+            }
+        });
+    }
+
+    function onPlayerStateChange(event) {
+        if (event.data == YT.PlayerState.PLAYING) {
+            lines = document.querySelectorAll('.line');
+            setInterval(updateTranscript, 300); // تحديث المزامنة كل 300 مللي ثانية
+        }
+    }
+
+    function updateTranscript() {
+        if (!player || !player.getCurrentTime) return;
+        
+        var currentTime = player.getCurrentTime();
+        
+        lines.forEach((line, index) => {
+            var lineTime = parseFloat(line.getAttribute('data-time'));
+            var nextLineTime = lines[index + 1] ? parseFloat(lines[index + 1].getAttribute('data-time')) : 99999;
+
+            if (currentTime >= lineTime && currentTime < nextLineTime) {
+                lines.forEach(l => l.classList.remove('active'));
+                line.classList.add('active');
+            }
+        });
+    }
+
+    // حماية إضافية ضد أزرار المطورين F12
+    document.onkeydown = function(e) {
+        if (e.keyCode == 123 || (e.ctrlKey && e.shiftKey && (e.keyCode == 73 || e.keyCode == 74))) {
+            return false;
+        }
+    };
+</script>
+
+</body>
+</html>

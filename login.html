@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Willkommen zum Exam</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; background: #282624; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .container { background: rgb(234, 175, 109); padding: 30px 40px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); text-align: center; }
+        h1 { color: #0081f9; margin-bottom: 20px; }
+        input[type="password"] { padding: 10px; width: 80%; margin-bottom: 20px; border-radius: 8px; border: 1px solid #ccc; font-size: 16px; text-align: center; }
+        button { padding: 10px 25px; font-size: 16px; border: none; border-radius: 8px; background-color: #3498db; color: white; cursor: pointer; transition: background-color 0.3s; }
+        button:hover { background-color: #2980b9; }
+        .contact-buttons { margin-top: 15px; display: flex; flex-direction: column; gap: 10px; width: 200px; }
+        .contact-btn { display: block; padding: 10px; text-decoration: none; color: white; text-align: center; font-size: 15px; border-radius: 6px; font-weight: 500;}
+        .contact-btn.whatsapp { background-color: #25D366;}
+        .contact-btn.facebook { background-color: #0088cc;}
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+<div class="container">
+    <h1>Willkommen zum Exam</h1>
+    <p>Bitte geben Sie den Prüfungs-Code ein:</p>
+    <input type="password" id="examCode" placeholder="Prüfungs-Code">
+    <br>
+    <button onclick="startExam()">Exam starten</button>
+</div>
+
+<div class="contact-buttons">
+    <a href="https://wa.me/212629051899" target="_blank" class="contact-btn whatsapp">WhatsApp</a>
+    <a href="https://www.facebook.com/share/14URp5PTd5o/" target="_blank" class="contact-btn facebook">facebook</a>
+</div>
+
+<script>
+// البصمات الأربع التي تأكدنا من مطابقتها لمتصفحك
+const allowedHashes = [
+    "23e57f6aefd18547ad82efecd98af0b4ef5bd314d56448bd8127dedef1bf2b4e", // 
+    "", // 
+    "5f67bf2c871d231fda3df3b16585fc6199bc567b7d454bfa34704d70e0a60a18", // 
+    "", //
+    "", //
+    "c206ad84a5cf4811292c46f449c1329ac50d263fbcde9a45c6b7e40328c8c8b8", //
+    "adcbf3c7af688cfa60b3c2fda39cbf896636095b51fb5d0978e03d45863802d5", //
+    "24a4885d8dba1e5a94584e4adfa8cea63f1062e062e6892210fd5003eb424c10", //
+    "", //
+    "a4b721d5637ffb166102f7fd49d11b78ca608dbcbddbab994ed79951265e510e", //
+    "9781cc6c08c4864f1bb31ad3d660c56d98c8f1f20c5054aae1212acec7515560", //
+    "", //
+    "dd612b6a11ca9e17f9aa1a4da64cf1449ecbf4daac7aa88e3990ba8baf9be299", //
+    "e10da9f0959aee1362dc97e141b8ca8085f09622274a38b292923b28a2ef860e", //
+    "f7d7ec59384435503492c44b2732d8fdd80f5899f575f81a29acb19d450bfa31", //
+    "", //
+    "", //
+    "", //
+    "", //
+    "", //
+    "", //
+    "", //
+    "", //
+    "", //
+    "", //
+    "", //
+    "", //
+    "", //
+    "", //
+    "", //
+    "17e022748828d2d00094ab5f5802ac1fb95e41d74614f7760f26cd275a4856b0", //
+    "2acdfe8b1a0bada6b4780971aac6b02142227027a1594068aac93e3982dbe81a", //
+    "fa88d441787b23a37696b394b0f6d1500659ebae42b41deef6592eafadf941d0", //
+    "3040910b6baaed615359de8f6d10c5537c05ef259b3c815de2d5a2e59c213b36", //
+];
+
+function startExam() {
+    const inputField = document.getElementById("examCode");
+    const inputCode = inputField.value.trim();
+    
+    if (inputCode === "") {
+        alert("Bitte geben Sie einen Code ein.");
+        return;
+    }
+
+    // توليد البصمة للمقارنة
+    const inputHash = CryptoJS.SHA256(inputCode).toString();
+
+    // التحقق من وجود البصمة في المصفوفة
+    if (allowedHashes.includes(inputHash)) {
+        // --- التعديل الجديد: إنشاء تصريح الدخول قبل الانتقال ---
+        sessionStorage.setItem("isLoggedIn", "true");
+        window.location.href = "teil.html";
+    } else {
+        alert("Falscher Code! Bitte versuchen Sie es erneut.");
+        inputField.value = ""; 
+    }
+}
+
+// حماية إضافية
+document.onkeydown = function(e) {
+    if (e.keyCode == 123 || (e.ctrlKey && e.shiftKey && e.keyCode == 73) || (e.ctrlKey && e.keyCode == 85)) {
+        return false;
+    }
+};
+</script>
+</body>
+</html>

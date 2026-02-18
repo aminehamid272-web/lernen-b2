@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>B2 Deutsch Training - YouTube Sync</title>
+    <style>
+        /* تصميم الصفحة */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: #3b2442; 
+            color: white; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            padding: 20px; 
+            margin: 0;
+        }
+
+        .main-container { 
+            background: #070707; 
+            width: 95%; 
+            max-width: 650px; 
+            border-radius: 20px; 
+            overflow: hidden; 
+            box-shadow: 0 10px 40px rgb(255, 2, 242); 
+            border: 1px solid #08b9f9; 
+        }
+
+        /* حاوية الفيديو لجعلها متجاوبة مع الموبايل */
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* نسبة 16:9 */
+            height: 0;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* منطقة النص المترجم */
+        #transcript-container {
+            height: 200px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            background: #272626;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .line {
+            display: none; /* الجمل مخفية في البداية */
+            animation: slideIn 0.4s ease-out;
+        }
+
+        .active { display: block !important; }
+
+        .german-text {
+            font-size: 24px;
+            color: #00ffcc;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .arabic-text {
+            font-size: 20px;
+            color: #ffcc00;
+            direction: rtl;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* --- تعديلات الهاتف لضمان ظهور الفيديو بشكل قريب وواضح --- */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px; /* تقليل الحواف الخارجية */
+            }
+
+            .main-container {
+                width: 100%; /* جعل الحاوية تأخذ كامل عرض شاشة الهاتف */
+                max-width: none; /* إلغاء الحد الأقصى في الهاتف */
+                border-radius: 10px; /* تقليل انحناء الزوايا ليناسب الشاشة الصغيرة */
+            }
+
+            #transcript-container {
+                height: auto; /* ترك الارتفاع يتحدد حسب النص */
+                min-height: 150px;
+                padding: 20px 15px;
+            }
+
+            .german-text {
+                font-size: 1.2rem; /* تصغير الخط قليلاً ليناسب العرض */
+                margin-bottom: 10px;
+            }
+
+            .arabic-text {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+
+<body oncontextmenu="return false;" oncopy="return false;" oncut="return false;">
+
+<div class="main-container">
+    <div class="video-wrapper">
+        <div id="player"></div>
+    </div>
+
+    <div id="transcript-container">
+        <div id="transcript-content">
+            
+            <div class="line" data-time="0">
+                <div class="german-text">"Hallo zusammen! Ich freue mich, dass ihr wieder dabei seid. Ich habe für euch ein Video mit arabischer Übersetzung vorbereitet."</div>
+                <div class="arabic-text">مرحباً جميعاً! يسعدني أنكم هنا مجدداً. لقد أعددت لكم فيديو مع الترجمة بالعربية.</div>
+            </div>
+
+            <div class="line" data-time="11">
+                <div class="german-text">Charlie Chaplin.</div>
+                <div class="arabic-text">تشارلي شابلن</div>
+            </div>
+
+            <div class="line" data-time="14">
+                <div class="german-text">Viele Menschen schauen gerne Filme an.</div>
+                <div class="arabic-text">العديد من الناس يحبون مشاهدة الأفلام.</div>
+            </div>
+
+            <div class="line" data-time="17">
+                <div class="german-text">Manche Filme sind traurig.</div>
+                <div class="arabic-text">بعض الأفلام حزينة.</div>
+            </div>
+
+            <div class="line" data-time="19">
+                <div class="german-text">Manche sind spannend.</div>
+                <div class="arabic-text">بعضها شيق</div>
+            </div>
+
+            <div class="line" data-time="22">
+                <div class="german-text">Und andere sind lustig.</div>
+                <div class="arabic-text">وآخرون ممتعون</div>
+            </div>
+
+            <div class="line" data-time="24">
+                <div class="german-text">Lustige Filme werden Komödien genannt.</div>
+                <div class="arabic-text">تسمى الأفلام المضحكة بالكوميديا.</div>
+            </div>
+
+             <div class="line" data-time="26">
+                <div class="german-text">Die Schauspieler in diesen Filmen sind Komiker.</div>
+                <div class="arabic-text">الممثلون في هذه الأفلام هم كوميديون.</div>
+            </div>
+
+            <div class="line" data-time="31">
+                <div class="german-text">Einer der bekanntesten Komiker ist Charlie Chaplin. Er lebte von 1889 bis 1977.</div>
+                <div class="arabic-text">واحد من أشهر الفكاهيين هو تشارلي تشابلن. عاش من 1889 إلى 1977.</div>
+            </div>
+
+            <div class="line" data-time="41">
+                <div class="german-text"> Charlie wurde in London geboren.</div>
+                <div class="arabic-text">ولد تشارلي في لندن.</div>
+            </div>
+
+             <div class="line" data-time="43">
+                <div class="german-text">Seine Eltern waren Musiker.</div>
+                <div class="arabic-text">كان والداه موسيقيين.</div>
+            </div>
+
+            <div class="line" data-time="46">
+                <div class="german-text">Sie ließen sich scheiden, als Charlie sehr jung war.</div>
+                <div class="arabic-text">لقد تطلقا عندما كان تشارلي صغيرًا جدًا.</div>
+            </div>
+
+            <div class="line" data-time="51">
+                <div class="german-text">Er hatte einen älteren Halbbruder. Er und Charlie lebten bei der Mutter.</div>
+                <div class="arabic-text">كان لديه أخ غير شقيق أكبر منه. هو وشارلي كانا يعيشان مع والدتهما.</div>
+            </div>
+
+            <div class="line" data-time="57">
+                <div class="german-text">Sie war leider sehr arm und krank.</div>
+                <div class="arabic-text">كانت للأسف فقيرة ومريضة جدًا.</div>
+            </div>
+
+            <div class="line" data-time="60">
+                <div class="german-text">Als Charlie sechs Jahre alt war, trat er das erste Mal als Sänger auf.</div>
+                <div class="arabic-text">عندما كان تشارلي في السادسة من عمره، ظهر لأول مرة كمغني.</div>
+            </div>
+
+            <div class="line" data-time="65">
+                <div class="german-text">Ein Besitzer von einem Theater hatte ihn dort gesehen und ihm Arbeit angeboten.</div>
+                <div class="arabic-text">كان مالك مسرح قد رآه هناك وعرض عليه عملاً.</div>
+            </div>
+
+            <div class="line" data-time="72">
+                <div class="german-text">Dieses Angebot nahm Charlie an und wurde Schauspieler in verschiedenen Theaterstücken.</div>
+                <div class="arabic-text">قبل تشارلي هذا العرض وأصبح ممثلاً في مسرحيات مختلفة.</div>
+            </div>
+
+            <div class="line" data-time="79">
+                <div class="german-text">Er war sehr beliebt. Ein amerikanischer Filmemacher bot ihm Arbeit an und Charlie zog nach Amerika,</div>
+                <div class="arabic-text">كان محبوبًا جدًا. عرض عليه صانع أفلام أمريكي عملاً وانتقل تشارلي إلى أمريكا،</div>
+            </div>
+
+            <div class="line" data-time="88">
+                <div class="german-text"> um Schauspieler in Filmen zu werden.</div>
+                <div class="arabic-text">لكي يصبح ممثلاً في الأفلام.</div>
+            </div>
+
+            <div class="line" data-time="91">
+                <div class="german-text">Dort wurde er sehr berühmt und begann eigene Filme zu drehen.</div>
+                <div class="arabic-text">هناك أصبح مشهورًا جدًا وبدأ في إخراج أفلامه الخاصة.</div>
+            </div>
+
+            <div class="line" data-time="96">
+                <div class="german-text">Sein bekanntester Film ist "Der große Diktator" aus dem Jahr 1940.</div>
+                <div class="arabic-text">أشهر أفلامه هو "الديكتاتور العظيم" من عام 1940.</div>
+            </div>
+
+            <div class="line" data-time="105">
+                <div class="german-text">In diesem Film kritisiert Charlie, was zu dieser Zeit in Deutschland passierte.</div>
+                <div class="arabic-text">في هذا الفيلم ينتقد تشارلي ما كان يحدث في ألمانيا في ذلك الوقت.</div>
+            </div>
+
+            <div class="line" data-time="111">
+                <div class="german-text">Adolf Hitler war damals an die Macht gekommen und hatte Krieg begonnen.</div>
+                <div class="arabic-text">كان أدولف هتلر قد وصل إلى السلطة في ذلك الوقت وبدأ الحرب.</div>
+            </div>
+
+            <div class="line" data-time="117">
+                <div class="german-text">Charlie war zweimal verheiratet und hatte elf Kinder.</div>
+                <div class="arabic-text">كان تشارلي متزوجًا مرتين وكان لديه أحد عشر طفلاً.</div>
+            </div>
+
+            <div class="line" data-time="122">
+                <div class="german-text">Viele seiner Kinder wurden auch Schauspieler und Musiker.</div>
+                <div class="arabic-text">كثير من أولاده أصبحوا ممثلين وموسيقيين أيضًا.</div>
+            </div>
+
+            <div class="line" data-time="126">
+                <div class="german-text">Er starb in der Schweiz.</div>
+                <div class="arabic-text">توفي في سويسرا.</div>
+            </div>
+
+            <div class="line" data-time="128">
+                <div class="german-text">Kurz nach seiner Beerdigung wurde sein Leichnam vom Friedhof geklaut.</div>
+                <div class="arabic-text">بعد وقت قصير من دفنه، سرقت جثته من المقبرة.</div>
+            </div>
+
+            <div class="line" data-time="133">
+                <div class="german-text">Die Diebe wollten Geld von seiner Frau erpressen.</div>
+                <div class="arabic-text">أراد اللصوص ابتزاز المال من زوجته.</div>
+            </div>
+
+            <div class="line" data-time="136">
+                <div class="german-text">Das ist ihnen nicht gelungen.</div>
+                <div class="arabic-text">لم ينجحوا في ذلك.</div>
+            </div>
+
+            <div class="line" data-time="138">
+                <div class="german-text">Die Polizei hat sie gefangen.</div>
+                <div class="arabic-text">الشرطة قد قبضت عليها.</div>
+            </div>
+
+            <div class="line" data-time="141">
+                <div class="german-text">Danach wurde Charlie wieder beerdigt.</div>
+                <div class="arabic-text">بعد ذلك تم دفن تشارلي مرة أخرى.</div>
+            </div>
+
+            <div class="line" data-time="144">
+                <div class="german-text">Charlie Chaplin ist bis heute sehr beliebt.</div>
+                <div class="arabic-text">تشارلي تشابلن لا يزال محبوبًا حتى اليوم.</div>
+            </div>
+
+</div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+    var player;
+    var lines;
+
+    // وظيفة تشغيل يوتيوب
+    function onYouTubeIframeAPIReady() {
+        player = new YT.Player('player', {
+            videoId: 'iGwhsYxowZk', // استبدل هذا بـ ID الفيديو الخاص بك
+            playerVars: {
+                'autoplay': 0,
+                'rel': 0,
+                'showinfo': 0
+            },
+            events: {
+                'onStateChange': onPlayerStateChange
+            }
+        });
+    }
+
+    function onPlayerStateChange(event) {
+        if (event.data == YT.PlayerState.PLAYING) {
+            lines = document.querySelectorAll('.line');
+            setInterval(updateTranscript, 300); // تحديث المزامنة كل 300 مللي ثانية
+        }
+    }
+
+    function updateTranscript() {
+        if (!player || !player.getCurrentTime) return;
+        
+        var currentTime = player.getCurrentTime();
+        
+        lines.forEach((line, index) => {
+            var lineTime = parseFloat(line.getAttribute('data-time'));
+            var nextLineTime = lines[index + 1] ? parseFloat(lines[index + 1].getAttribute('data-time')) : 99999;
+
+            if (currentTime >= lineTime && currentTime < nextLineTime) {
+                lines.forEach(l => l.classList.remove('active'));
+                line.classList.add('active');
+            }
+        });
+    }
+
+    // حماية إضافية ضد أزرار المطورين F12
+    document.onkeydown = function(e) {
+        if (e.keyCode == 123 || (e.ctrlKey && e.shiftKey && (e.keyCode == 73 || e.keyCode == 74))) {
+            return false;
+        }
+    };
+</script>
+
+</body>
+</html>

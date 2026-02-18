@@ -1,0 +1,99 @@
+<style>
+    /* 1. إعداد الخلفية المضيئة (السماء/النجوم) */
+    body {
+        margin: 0;
+        padding: 20px;
+        background-color: #050510; /* لون فضائي داكن جداً */
+        /* تأثير تدرج لوني خفيف كأنها سديم */
+        background-image: radial-gradient(circle at center, #161634 0%, #0d0a1a 70%);
+        color: white;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        min-height: 100vh;
+    }
+
+    /* 2. تحسين البطاقات لتتناسب مع الخلفية */
+    .vocab-container {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+        max-width: 800px;
+        margin: 0 auto;
+        direction: ltr;
+    }
+
+    .vocab-card {
+        background: rgba(255, 255, 255, 0.03); /* شفافية أعلى */
+        border-radius: 20px;
+        padding: 25px;
+        /* إطار خفيف جداً */
+        border: 1px solid rgba(255, 255, 255, 0.08); 
+        transition: all 0.4s ease;
+        /* توهج خفيف للبطاقة نفسها */
+        box-shadow: 0 4px 15px rgba(254, 191, 1, 0.5);
+    }
+
+    /* 3. تأثير إضاءة عند وضع الماوس (Hover) */
+    .vocab-card:hover {
+        transform: translateY(-5px);
+        background: rgba(255, 255, 255, 0.06);
+        border-color: rgba(0, 242, 254, 0.5); /* إطار سماوي مضيء */
+        box-shadow: 0 0 20px rgba(0, 242, 254, 0.2); /* توهج خلفي */
+    }
+
+    /* 4. تنسيق النصوص */
+    .vocab-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 15px;
+    }
+
+    .b2-word {
+        color: #c4d137; /* أخضر نيون */
+        font-weight: bold;
+        font-size: 1.3rem;
+        text-shadow: 0 0 10px rgba(76, 209, 55, 0.5); /* توهج النص */
+    }
+
+    .example-box {
+        background: rgba(0, 0, 0, 0.3);
+        padding: 15px;
+        border-radius: 12px;
+        border-right: 3px solid #4cd137; /* إطار جانبي للمثال */
+    }
+
+    .example-de { color: #f6f6f9; font-style: italic; margin-bottom: 8px; }
+    .example-ar { color: #f8f8f9; font-size: 0.95rem; text-align: right; direction: rtl; }
+
+    /* 5. تجاوب الهاتف */
+    @media (max-width: 600px) {
+        body { padding: 10px; }
+        .vocab-card { padding: 15px; }
+        .b2-word { font-size: 1.1rem; }
+    }
+</style>
+
+<div class="vocab-container">
+    
+    <div class="vocab-card" style="border-left-color: #00f2fe;">
+        <div class="vocab-header">
+            <span class="b2-word">_______________Wie entwickelt sich das Rauchen in Deutschland?_______________</span>
+        </div>
+        <div class="example-box">
+            <div class="example-de">Das Rauchen galt lange Zeit als etwas, das erwachsene Filmstars tun, während es Kindern nicht erlaubt ist. Es ist kein Wunder, dass Rauchen eine geradezu magische Anziehung auf Jugendliche ausübt! Nach dem Motto "Seht her, jetzt bin ich auch erwachsen und kann tun, was ich will", wirken Raucher in der Werbung schick, cool und lässig. Doch in der Realität sind Raucher oft eher schwach, nervös und kränklich. Der ganze Zauber entpuppt sich als Illusion. Bist du auch darauf reingefallen? Wie entwickelt sich das Rauchen in Deutschland? Obwohl die Gesamtzahl der Raucher insgesamt abnimmt (ca. 21 Millionen), steigt die Zahl der gerauchten Zigaretten weiterhin an. Jugendliche fangen immer früher
+mit dem Rauchen an. Die Zahl der rauchenden Mädchen und Frauen steigt ebenfalls. Was ist schuld daran, dass sie die erste Zigarette ausprobieren? Oft üben rauchende Freunde Druck aus, sei es als Mutprobe oder um das geringe Ansehen innerhalb einer Gruppe auszugleichen oder zu erhöhen. Wenn Eltern oder Geschwister rauchen, erscheint es oft als selbstverständlich und wird nachgeahmt. Man wird rauchenden Prominenten aus den Medien nacheifern, da sie einem als Vorbild dienen. Werbung verführt geschickt dazu, das Rauchen als cool und erwachsen darzustellen. Besonders in Filmen erscheinen rauchende Hauptfiguren cool, und man ahmt es nach. Man zeigt damit, dass man erwachsen ist und tun kann, was die Eltern verbieten. Rauchen wird manchmal als Protest getan, um persönliche Unsicherheiten zu überspielen. Man ist auch einfach neugierig, wie es schmeckt.</div>
+            <div class="example-ar"></div>
+        </div>
+    </div>
+
+    <div class="vocab-card" style="border-left-color: #ff00ff;">
+        <div class="vocab-header">
+            <span class="b2-word">3-Problemlösung</span>
+        </div>
+        <div class="example-box">
+            <div class="example-de">Mein Chef hat mir mitgeteilt, dass ich mich nächste Woche um eine Gruppe von Studenten und Studentinnen kümmern muss. Sie möchten unsere Stadt besichtigen. Kannst du mir helfen, damit wir gemeinsam ein gutes Programm erstellen können?</div>
+            <div class="example-ar"></div>
+        </div>
+    </div>
+
+</div>
