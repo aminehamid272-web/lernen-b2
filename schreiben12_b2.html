@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>B2 Prüfung - Naturmuseum</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background-color: #e0e0e0; display: flex; flex-direction: column; height: 100vh; }
+        .header-top { background-color: #1a2a44; color: white; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #cc0000; }
+        .logo-box { background-color: white; color: #1a2a44; padding: 5px 15px; font-weight: bold; border-radius: 4px; text-transform: uppercase; }
+        .info-top { text-align: right; font-size: 14px; }
+        .timer-highlight { color: #ffcc00; font-weight: bold; font-size: 16px; }
+        .btn-blue { background-color: #0056b3; color: white; border: none; padding: 5px 15px; border-radius: 4px; cursor: pointer; margin-left: 10px; font-weight: bold; text-decoration: none; font-size: 12px;}
+        .main-content { display: flex; flex: 1; overflow: hidden; padding: 15px; gap: 15px; }
+        .task-side { width: 45%; background: white; padding: 20px; border-radius: 8px; overflow-y: auto; box-shadow: 0 2px 5px rgba(0,0,0,0.1); line-height: 1.5; font-size: 13.5px; }
+        .writing-side { width: 55%; display: flex; flex-direction: column; gap: 10px; }
+        textarea { flex: 1; padding: 15px; border-radius: 8px; border: 1px solid #ccc; font-size: 16px; line-height: 1.6; resize: none; outline: none; }
+        .word-counter { background: #1a2a44; color: white; padding: 8px 15px; border-radius: 5px; font-weight: bold; align-self: flex-start; display: flex; gap: 15px; }
+        .ad-full { border: 2px solid #333; padding: 15px; background: #fff; margin: 10px 0; }
+        .yellow-box { background-color: #ffffcc; border: 1px solid #e6e600; padding: 10px; margin-bottom: 15px; font-size: 13px; border-radius: 5px; font-weight: bold; }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+<div class="header-top">
+    <div class="logo-box">PRÜFUNG</div>
+    <div style="font-weight: bold;">Schreiben: Beschwerdebrief</div>
+    <div class="info-top">
+        Deutsch - B2 | <span class="timer-highlight">Restzeit: <span id="time-display">30:00</span> Min</span>
+        <br>
+        <a href="teil.html" class="btn-blue">SPEICHERN & ZURÜCK</a>
+    </div>
+</div>
+
+<div class="main-content">
+    <div class="task-side">
+        <div class="yellow-box">Zeit: 30 Minuten | Mindestens 150 Wörter</div>
+
+        <div class="ad-full">
+            <h3 style="text-align: center; margin-top: 0;">Naturmuseum</h3>
+            <p>Sie sind mit ihren Sprachkurskollegen ins Naturmuseum gegangen.</p>
+            <p>Das Museum hat eine Fläche von etwa 4000 Quadratmetern.</p>
+            <p>Dort werden sie Naturphänomene und die Natur erkunden.</p>
+        </div>
+
+        <p>Sie haben mit Ihren Sprachkurskollegen ein Naturmuseum besucht. Leider waren Sie nicht zufrieden.</p>
+        
+        <ol>
+            <li>Beschreiben Sie Ihre Erfahrung mit anderen Naturmuseen, die Sie besucht haben, und was hat Ihnen in diesem Museum gefallen?</li>
+            <li>Was hat Ihnen in diesem Museum nicht gefallen und hat Ihre Erwartungen [nicht erfüllt]?</li>
+            <li>Welche Verbesserungsvorschläge haben Sie für das Museum?</li>
+            <li>Was würden Sie in diesem Fall tun und welche Beschwerden würden Sie [äußern]?</li>
+        </ol>
+        
+        <p style="font-size: 11px; color: #666; border-top: 1px solid #ddd; padding-top: 10px;">
+            Vergessen Sie nicht: Absender, Anschrift, Datum, Betreffzeile, Anrede und Schlussformel. Schreiben Sie mindestens 150 Wörter.
+        </p>
+    </div>
+
+    <div class="writing-side">
+        <div class="word-counter">Wörter: <span id="count">0</span> / 150</div>
+        <textarea id="essay" placeholder="Fangen Sie hier an zu schreiben..."></textarea>
+    </div>
+</div>
+
+<script>
+    const essay = document.getElementById('essay');
+    const count = document.getElementById('count');
+    essay.addEventListener('input', () => {
+        const text = essay.value.trim();
+        const words = text === "" ? 0 : text.split(/\s+/).length;
+        count.innerText = words;
+        count.style.color = words >= 150 ? "#00ff00" : "white";
+    });
+
+    let timeInSeconds = 30 * 60;
+    const timeDisplay = document.getElementById('time-display');
+    const timerInterval = setInterval(() => {
+        let min = Math.floor(timeInSeconds / 60);
+        let sec = timeInSeconds % 60;
+        timeDisplay.innerText = `${min < 10 ? '0'+min : min}:${sec < 10 ? '0'+sec : sec}`;
+        if (timeInSeconds <= 0) { clearInterval(timerInterval); essay.disabled = true; alert("Zeit abgelaufen!"); }
+        else { timeInSeconds--; }
+    }, 1000);
+
+    if (sessionStorage.getItem("isLoggedIn") !== "true") { window.location.href = "index.html"; }
+</script>
+</body>
+</html>

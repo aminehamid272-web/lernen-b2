@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>B2 Prüfung - Beschwerde Radeln</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background-color: #e0e0e0; display: flex; flex-direction: column; height: 100vh; }
+        .header-top { background-color: #1a2a44; color: white; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #cc0000; }
+        .logo-box { background-color: white; color: #1a2a44; padding: 5px 15px; font-weight: bold; border-radius: 4px; text-transform: uppercase; }
+        .info-top { text-align: right; font-size: 14px; }
+        .timer-highlight { color: #ffcc00; font-weight: bold; font-size: 16px; }
+        .btn-blue { background-color: #0056b3; color: white; border: none; padding: 5px 15px; border-radius: 4px; cursor: pointer; margin-left: 10px; font-weight: bold; text-decoration: none; font-size: 12px;}
+        .main-content { display: flex; flex: 1; overflow: hidden; padding: 15px; gap: 15px; }
+        .task-side { width: 45%; background: white; padding: 20px; border-radius: 8px; overflow-y: auto; box-shadow: 0 2px 5px rgba(0,0,0,0.1); line-height: 1.5; font-size: 13.5px; }
+        .writing-side { width: 55%; display: flex; flex-direction: column; gap: 10px; }
+        textarea { flex: 1; padding: 15px; border-radius: 8px; border: 1px solid #ccc; font-size: 16px; line-height: 1.6; resize: none; outline: none; }
+        .word-counter { background: #1a2a44; color: white; padding: 8px 15px; border-radius: 5px; font-weight: bold; align-self: flex-start; display: flex; gap: 15px; }
+        .ad-full { border: 2px solid #333; padding: 15px; background: #fff; margin: 10px 0; }
+        .yellow-box { background-color: #ffffcc; border: 1px solid #e6e600; padding: 10px; margin-bottom: 15px; font-size: 13px; border-radius: 5px; font-weight: bold; }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+<div class="header-top">
+    <div class="logo-box">PRÜFUNG</div>
+    <div style="font-weight: bold;">Schreiben: Beschwerdebrief</div>
+    <div class="info-top">
+        Deutsch - B2 | <span class="timer-highlight">Restzeit: <span id="time-display">30:00</span> Min</span>
+        <br>
+        <a href="teil.html" class="btn-blue">SPEICHERN & ZURÜCK</a>
+    </div>
+</div>
+
+<div class="main-content">
+    <div class="task-side">
+        <div class="yellow-box">Zeit: 30 Minuten | Mindestens 150 Wörter</div>
+
+        <div class="ad-full">
+            <h3 style="text-align: center; margin-top: 0;">Mehr bewegen - aber wie?</h3>
+            <p>Es ist in aller Munde: Wir bewegen uns zu wenig. four Das schadet unserer Gesundheit! Was können wir also tun?</p>
+            <p>Wir haben die Lösung! Jeden Abend und am Wochenende auch tagsüber, bieten wir "Radeln mit. Spall" an. Freundliche junge Trainer begleiten Sie bei den Radtouren und gehen dabei gern auf Ihre Fragen rund um Sport und Gesundheit ein.</p>
+            <p>Ein großes Angebot an modernen Rädern steht bereit falls Sie kein eigenes Fahrrad haben.</p>
+            <p>Wir treffen uns jeden Abend ab 18 Uhr, am Samstag und am Sonntag ab 10 Uhr, auf unserem Vereinsgelände auf der Heidewiese. Einstündige Touren mit Trainer kosten EURO 5,00 oder Sie werden gleich Mitglied für EURO 25,00 pro Monat. Dann entfallen weitere Kosten.</p>
+            <p>Am Ende einer Tour werden Sie spüren, wie anstrengend es war. Aber gerade das ist gut für Ihre Gesundheit.</p>
+            <p style="font-size: 11px; border-top: 1px solid #ccc; padding-top: 5px;">
+                <b>Kontakt:</b> Radel dich munter e. V., Heidewiese 1, 44777 Heimerstädt<br>
+                E-Mail: info@radeldichmunter.de
+            </p>
+        </div>
+
+        <p>Sie haben an einer Fahrradtour mit Trainer teilgenommen. Leider waren Sie nicht zufrieden. Schreiben Sie an den Verein "Radel dich munter e. V.". Beschweren Sie sich.</p>
+        
+        <p><b>Behandeln Sie entweder a) mindestens drei der folgenden Punkte oder b) mindestens zwei und einen weiteren Aspekt Ihrer Wahl:</b></p>
+        <ul>
+            <li>Warum Sie das Angebot sehr interessant hat.</li>
+            <li>Beschreiben Sie detailliert die Probleme.</li>
+            <li>Was Ihnen an der Fahrradtour gefallen hat.</li>
+            <li>Beschreiben Sie genau die Reaktion des Trainers auf Ihre Fragen.</li>
+        </ul>
+        
+        <p style="font-size: 11px; color: #666; border-top: 1px solid #ddd; padding-top: 10px;">
+            Vergessen Sie nicht: Absender, Anschrift, Datum, Betreffzeile, Anrede und Schlussformel. Schreiben Sie mindestens 150 Wörter.
+        </p>
+    </div>
+
+    <div class="writing-side">
+        <div class="word-counter">Wörter: <span id="count">0</span> / 150</div>
+        <textarea id="essay" placeholder="Fangen Sie hier an zu schreiben..."></textarea>
+    </div>
+</div>
+
+<script>
+    const essay = document.getElementById('essay');
+    const count = document.getElementById('count');
+    essay.addEventListener('input', () => {
+        const text = essay.value.trim();
+        const words = text === "" ? 0 : text.split(/\s+/).length;
+        count.innerText = words;
+        count.style.color = words >= 150 ? "#00ff00" : "white";
+    });
+
+    let timeInSeconds = 30 * 60;
+    const timeDisplay = document.getElementById('time-display');
+    const timerInterval = setInterval(() => {
+        let min = Math.floor(timeInSeconds / 60);
+        let sec = timeInSeconds % 60;
+        timeDisplay.innerText = `${min < 10 ? '0'+min : min}:${sec < 10 ? '0'+sec : sec}`;
+        if (timeInSeconds <= 0) { 
+            clearInterval(timerInterval); 
+            essay.disabled = true; 
+            alert("Zeit abgelaufen!"); 
+        } else { 
+            timeInSeconds--; 
+        }
+    }, 1000);
+
+    if (sessionStorage.getItem("isLoggedIn") !== "true") { window.location.href = "index.html"; }
+</script>
+</body>
+</html>

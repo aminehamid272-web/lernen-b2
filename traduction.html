@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صندوق الترجمة الاحترافي</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Tajawal', sans-serif; }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .gradient-bg {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7aa3d1 100%);
+    }
+    .input-field:focus {
+      box-shadow: 0 0 0 3px rgba(42, 82, 152, 0.3);
+    }
+    .swap-btn:hover {
+      transform: rotate(180deg);
+    }
+    .swap-btn {
+      transition: transform 0.4s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in {
+      animation: fadeIn 0.3s ease forwards;
+    }
+    .loading-spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(42, 152, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: #2a98ff;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body class="h-full gradient-bg overflow-auto">
+  <div class="min-h-full w-full flex flex-col items-center justify-center p-4 sm:p-6">
+    <header class="text-center mb-6 sm:mb-8">
+      <h1 id="app-title" class="text-3xl sm:text-4xl font-bold text-white drop-shadow-lg mb-2"> الترجمة</h1>
+      <p class="text-white/80 text-sm sm:text-base">ترجمة فورية واحترافية بين العربية والألمانية</p>
+    </header>
+    
+    <main class="w-full max-w-3xl glass-card rounded-3xl shadow-2xl p-4 sm:p-6 fade-in">
+      <div class="flex items-center justify-between mb-4 sm:mb-6">
+        <div class="flex-1 text-center">
+          <span id="source-lang" class="text-base sm:text-lg font-semibold text-gray-700">العربية</span>
+        </div>
+        <button id="swap-btn" class="swap-btn mx-2 sm:mx-4 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-r from-blue-500 to-blue-700 text-white flex items-center justify-center shadow-lg hover:shadow-xl" aria-label="تبديل اللغات">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 sm:w-6 sm:h-6" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+          </svg>
+        </button>
+        <div class="flex-1 text-center">
+          <span id="target-lang" class="text-base sm:text-lg font-semibold text-gray-700">Deutsch</span>
+        </div>
+      </div>
+      
+      <div class="space-y-4">
+        <div class="relative">
+          <label for="source-text" class="block text-sm font-medium text-gray-600 mb-2">النص الأصلي</label>
+          <textarea id="source-text" class="input-field w-full h-40 sm:h-48 p-3 sm:p-4 rounded-2xl border-2 border-gray-200 focus:border-blue-400 outline-none resize-none text-base sm:text-lg transition-all" placeholder="اكتب أي نص هنا..."></textarea>
+          <button id="clear-btn" class="absolute left-3 bottom-3 text-gray-400 hover:text-gray-600 transition-colors" aria-label="مسح النص">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        
+        <div class="flex items-center justify-center py-2">
+          <div class="flex-1 h-px bg-gradient-to-r from-transparent via-blue-300 to-transparent"></div>
+          <div class="mx-3 text-blue-400">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 sm:w-6 sm:h-6" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+          </div>
+          <div class="flex-1 h-px bg-gradient-to-r from-transparent via-blue-300 to-transparent"></div>
+        </div>
+        
+        <div class="relative">
+          <label for="translated-text" class="block text-sm font-medium text-gray-600 mb-2">الترجمة</label>
+          <div id="translated-text" class="w-full min-h-40 sm:min-h-48 p-3 sm:p-4 rounded-2xl bg-gradient-to-br from-blue-50 to-blue-100 border-2 border-blue-200 text-base sm:text-lg text-gray-700 overflow-y-auto leading-relaxed" dir="auto">
+            <span class="text-gray-400">ستظهر الترجمة هنا...</span>
+          </div>
+          <button id="copy-btn" class="absolute left-3 bottom-3 text-blue-400 hover:text-blue-600 transition-colors" aria-label="نسخ الترجمة">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      
+      <div id="copy-success" class="hidden mt-3 text-center text-green-600 text-sm font-medium fade-in">
+        ✓ تم نسخ الترجمة
+      </div>
+    </main>
+    
+    <footer class="mt-6 text-white/60 text-xs sm:text-sm text-center">
+      تدعم النصوص الكاملة والجمل المعقدة ✨
+    </footer>
+  </div>
+
+  <script>
+    let isArabicToGerman = true;
+    let timeout = null;
+
+    const sourceText = document.getElementById('source-text');
+    const translatedText = document.getElementById('translated-text');
+    const sourceLang = document.getElementById('source-lang');
+    const targetLang = document.getElementById('target-lang');
+    const swapBtn = document.getElementById('swap-btn');
+    const clearBtn = document.getElementById('clear-btn');
+    const copyBtn = document.getElementById('copy-btn');
+    const copySuccess = document.getElementById('copy-success');
+
+    // وظيفة الترجمة المجانية (MyMemory)
+    async function translateWithMyMemory(text, sourceCode, targetCode) {
+        try {
+            const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${sourceCode}|${targetCode}`;
+            const response = await fetch(url);
+            const data = await response.json();
+
+            if (data.responseData) {
+                return data.responseData.translatedText;
+            } else {
+                return '<span class="text-red-600">عذراً، لم نتمكن من جلب الترجمة.</span>';
+            }
+        } catch (error) {
+            console.error('Translation error:', error);
+            return '<span class="text-red-600">خطأ في الاتصال بالإنترنت.</span>';
+        }
+    }
+
+    async function handleTranslation() {
+        const text = sourceText.value.trim();
+        
+        if (!text) {
+            translatedText.innerHTML = '<span class="text-gray-400">ستظهر الترجمة هنا...</span>';
+            return;
+        }
+
+        // إظهار تحميل
+        translatedText.innerHTML = '<div class="flex items-center gap-2"><div class="loading-spinner"></div><span>جاري الترجمة...</span></div>';
+
+        const sourceCode = isArabicToGerman ? 'ar' : 'de';
+        const targetCode = isArabicToGerman ? 'de' : 'ar';
+
+        const result = await translateWithMyMemory(text, sourceCode, targetCode);
+        translatedText.innerHTML = result;
+    }
+
+    // تحديث أثناء الكتابة
+    sourceText.addEventListener('input', () => {
+        clearTimeout(timeout);
+        timeout = setTimeout(() => {
+            handleTranslation();
+        }, 800);
+    });
+
+    // تبديل اللغات
+    swapBtn.addEventListener('click', () => {
+        isArabicToGerman = !isArabicToGerman;
+        
+        const temp = sourceLang.textContent;
+        sourceLang.textContent = targetLang.textContent;
+        targetLang.textContent = temp;
+        
+        sourceText.dir = isArabicToGerman ? 'rtl' : 'ltr';
+        sourceText.placeholder = isArabicToGerman ? 'اكتب أي نص هنا...' : 'Schreiben Sie hier...';
+        
+        sourceText.value = '';
+        translatedText.innerHTML = '<span class="text-gray-400">ستظهر الترجمة هنا...</span>';
+        sourceText.focus();
+    });
+
+    // مسح النص
+    clearBtn.addEventListener('click', () => {
+        sourceText.value = '';
+        translatedText.innerHTML = '<span class="text-gray-400">ستظهر الترجمة هنا...</span>';
+        sourceText.focus();
+    });
+
+    // نسخ النص
+    copyBtn.addEventListener('click', () => {
+        const textToCopy = translatedText.innerText;
+        if (textToCopy && !textToCopy.includes('ستظهر') && !textToCopy.includes('خطأ')) {
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                copySuccess.classList.remove('hidden');
+                setTimeout(() => copySuccess.classList.add('hidden'), 2000);
+            });
+        }
+    });
+  </script>
+</body>
+</html>

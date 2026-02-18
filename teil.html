@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B2 Prüfung Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+        :root {
+            --primary-black: #0d0768;
+            --btn-purple: #893bff; 
+            --btn-purple-glow: rgba(137, 59, 255, 0.4);
+            --bg-warm-site: #ffffff; 
+            --container-yellow: #ffefc3; 
+            --light-green: #18e26c; 
+            --danger-red: #e74c3c; 
+            --text-white: #ffffff;
+            --card-bg: #580a8b; /* خلفية البطاقات الداكنة */
+            --glow-green: rgba(2, 251, 23, 0.6); /* لون التوهج الذي اخترته */
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-warm-site);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: var(--primary-black);
+            padding: 0.7rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .header-title {
+            color: var(--light-green);
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .logout-button {
+            background-color: var(--danger-red);
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .dashboard {
+            max-width: 1300px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-box {
+            background-color: var(--container-yellow);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(137, 59, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .section-box h2 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary-black);
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid var(--btn-purple);
+            padding-left: 12px;
+            letter-spacing: 0.3px;
+        }
+
+        .grid-layout {
+            display: grid;
+            /* جعلنا العرض 180px كحد أدنى ليعطي شكل البطاقة */
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 1.2rem;
+        }
+
+        /* التصميم النهائي الموحد للبطاقة */
+        .purple-button {
+            background-color: var(--card-bg);
+            color: #ffffff !important;
+            border: 2px solid var(--btn-purple);
+            border-radius: 12px;
+            padding: 15px 10px;
+            text-decoration: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-size: 1.1rem; /* حجم خط واضح */
+            font-weight: 800;   /* خط عريض */
+            min-height: 60px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .purple-button:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: #00ff22; /* يتحول الإطار للأخضر عند اللمس */
+            background-color: var(--card-bg);
+            /* تأثير التوهج الأخضر من الجوانب */
+            box-shadow: 0 0 20px var(--glow-green), 
+                        0 0 40px rgba(0, 255, 34, 0.2);
+            color: #ffffff;
+        }
+
+        @media (max-width: 600px) {
+            .grid-layout { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+            .section-box h2 { font-size: 1.1rem; }
+            .purple-button { font-size: 0.95rem; min-height: 50px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-title">B2 PRÜFUNG</div>
+    <a href="login.html" onclick="sessionStorage.removeItem('isLoggedIn');" class="logout-button">Abmelden</a>
+</header>
+
+<div class="dashboard">
+
+    <section class="section-box">
+        <h2>Lesen Teil 1</h2>
+        <div class="grid-layout">
+            <a href="lesen_teil1_umwelt.html" class="purple-button">Umwelt</a>
+            <a href="Lesen-teil1-Impfung.html" class="purple-button">Impfung</a>
+            <a href="Lesen-teil1-Kinderhandy.html" class="purple-button">Kinderhandy</a>
+            <a href="Lesen-teil1-Drogen.html" class="purple-button">Drogen</a>
+            <a href="Lesen-teil1-Tanzkurs.html" class="purple-button">Tanzkurs</a>
+            <a href="Lesen Teil 1 - Limonade.html" class="purple-button">Limonade</a>
+            <a href="Lesen Teil 1 - Grundschule.html" class="purple-button">Grundschule</a>
+            <a href="Lesen Teil 1 - Insekten.html" class="purple-button">Insekten</a>
+            <a href="Lesen Teil 1 - Österreich.html" class="purple-button">Österreich</a>
+            <a href="Lesen Teil 1 - Jugend forscht.html" class="purple-button">Jugend forscht</a>
+            <a href="Lesen Teil 1 - Sport ist Gesund.html" class="purple-button">Sport ist Gesund</a>
+            <a href="Lesen Teil 1 - Inseln.html" class="purple-button">Inseln</a>
+            <a href="Lesen Teil 1 - In den Alpen.html" class="purple-button">In den Alpen</a>
+            <a href="Lesen Teil 1 - In den Alpen 2.html" class="purple-button">In den Alpen 2</a>
+            <a href="Lesen Teil 1 - Kartoffel.html" class="purple-button">Kartoffel</a>
+            <a href="Lesen Teil 1 - Bilder.html" class="purple-button">Bilder</a>
+            <a href="Lesen Teil 1 - Licht.html" class="purple-button">Licht</a>
+            <a href="Lesen Teil 1 - Spielen.html" class="purple-button">Spielen</a>
+            <a href="Lesen Teil 1 - Programmieren.html" class="purple-button">Programmieren</a>
+            <a href="Lesen Teil 1 - Trampoline.html" class="purple-button">Trampoline</a>
+            <a href="Lesen Teil 1 - Benzin.html" class="purple-button">Benzin</a>
+            <a href="Lesen Teil 1 - Kaffee.html" class="purple-button">Kaffee</a>
+            <a href="Lesen Teil 1 - Bonbons.html" class="purple-button">Bonbons</a>
+            <a href="Lesen Teil 1 - Geld.html" class="purple-button">Geld</a>
+            <a href="Lesen Teil 1 - Auf dem Weg.html" class="purple-button">Auf dem Weg</a>
+            <a href="Lesen Teil 1 - Schlafzug 1.html" class="purple-button">Schلافzug 1</a>
+            <a href="Lesen Teil 1 - Schlafzug 2.html" class="purple-button">Schlafzug 2</a>
+            <a href="Lesen Teil 1 - Keine Zeit.html" class="purple-button">Keine Zeit</a>
+            <a href="Lesen Teil 1 - Licht (neue).html" class="purple-button">Licht (NEUE)</a>
+            <a href="die Russische Frau_teil1.html" class="purple-button">die Russische Frau</a>
+        </div>
+    </section>
+
+    <section class="section-box">
+        <h2>Lesen Teil 2</h2>
+        <div class="grid-layout">
+            <a href="Die Schaufensterpuppe.html" class="purple-button">Puppenmacher</a>
+            <a href="Österreich Pool.html" class="purple-button">Österreich</a>
+            <a href="Parkuhren.html" class="purple-button">Parkuhren</a>
+            <a href="Traumfrau.html" class="purple-button">Traumfrau</a>
+            <a href="Kaufentscheidungen.html" class="purple-button">Kaufentscheidungen</a>
+            <a href="Millionäre.html" class="purple-button">Millionäre</a>
+            <a href="Gehirn.html" class="purple-button">Gehirn</a>
+            <a href="Verpackungen.html" class="purple-button">Verpackungen</a>
+            <a href="Kreditkarten.html" class="purple-button">Kreditkarten</a>
+            <a href="Krista die Kühe.html" class="purple-button">Krista die Kühe</a>
+            <a href="Ernährung.html" class="purple-button">Ernährung</a>
+            <a href="Kaffee.html" class="purple-button">Kaffee</a>
+            <a href="Kaffee 2.html" class="purple-button">Kaffee 2</a>
+            <a href="Großraumbüros.html" class="purple-button">Großraumbüros</a>
+            <a href="Familienglück.html" class="purple-button">Familie</a>
+            <a href="Babys.html" class="purple-button">Babys</a>
+            <a href="Karneval von Unna.html" class="purple-button">Karneval von Unna</a>
+            <a href="Mehrsprachige.html" class="purple-button">Mehrsprachige</a>
+            <a href="Gesundes Essen.html" class="purple-button">Gesundes Essen</a>
+            <a href="Dienstmädchens.html" class="purple-button">Dienstmädchen</a>
+            <a href="Reitergruppe.html" class="purple-button">Reitergruppe</a>
+            <a href="Brigitte Vollmer.html" class="purple-button">Brigitte Vollmer</a>
+            <a href="Nachtzug.html" class="purple-button">Nachtzug</a>
+            <a href="Google Earth.html" class="purple-button">Die ganze Welt</a>
+            <a href="Kellner.html" class="purple-button">Kellner</a>
+            <a href="Weniger Euro.html" class="purple-button">Weniger Euro</a>
+        </div>
+    </section>
+
+    <section class="section-box">
+        <h2>Lesen Teil 3</h2>
+        <div class="grid-layout">
+            <a href="Fernsehprogramm.html" class="purple-button">Fernsehprogramm</a>
+            <a href="Sport ist Gesund.html" class="purple-button">Sport ist Gesund</a>
+            <a href="teil 3 Kellner.html" class="purple-button">Kellner</a>
+            <a href="teil 3 Schwägerin.html" class="purple-button">Schwägerin</a>
+            <a href="teil 3 DokumentarFilme.html" class="purple-button">Dokumentarfilm</a>
+            <a href="teil 3 Wein und Insekten.html" class="purple-button">Wein und Insekten</a>
+            <a href="teil 3 Grundschule.html" class="purple-button">Grundschule</a>
+            <a href="teil 3 Kein Zeit.html" class="purple-button">Kein Zeit</a>
+            <a href="teil 3 Sport.html" class="purple-button">Sport</a>
+            <a href="teil_3_Gärten.html" class="purple-button">Gärten</a>
+            <a href="teil 3 Apotheker.html" class="purple-button">Apotheker</a>
+            <a href="teil 3 Urlaub.html" class="purple-button">Urlaub</a>
+            <a href="teil 3 Anwalt.html" class="purple-button">Anwalt</a>
+            <a href="teil 3 Der Hund.html" class="purple-button">Der Hund</a>
+            <a href="teil 3 Musik.html" class="purple-button">Musik</a>
+            <a href="teil 3 Haushalt.html" class="purple-button">Haushalt</a>
+            <a href="teil 3 Musikinstrumente.html" class="purple-button">Musikinstrumente</a>
+            <a href="teil 3 Schiffsreise.html" class="purple-button">Schiffsreise</a>
+            <a href="teil 3 Ausflug.html" class="purple-button">Ausflug</a>
+            <a href="teil 3 Übersetzerin.html" class="purple-button">Au-pair-Mädchen</a>
+            <a href="teil 3 Tierdokumentationen.html" class="purple-button">Tierdokumentationen</a>
+            <a href="teil 3 Schlafzug.html" class="purple-button">Schlafzug</a>
+            <a href="teil 3 Bonbons.html" class="purple-button">Bonbons</a>
+            <a href="kaffee_3.html" class="purple-button">kaffee</a>
+        </div>
+    </section>
+
+    <section class="section-box">
+        <h2>Sprachbausteine Teil 1</h2>
+        <div class="grid-layout">
+            <a href="s Herr Martini.html" class="purple-button">Herr Martini</a>
+            <a href="s Judith oder Lina.html" class="purple-button">Judith oder Lina</a>
+            <a href="s Igor.html" class="purple-button">Igor</a>
+            <a href="s Maria.html" class="purple-button">Maria</a>
+            <a href="s Ida.html" class="purple-button">Ida</a>
+            <a href="s liebe Andrea.html" class="purple-button">Andrea</a>
+            <a href="s Autorinnen und Autoren.html" class="purple-button">Autoren</a>
+            <a href="s Geissler oder Dippold.html" class="purple-button">Geissler / Dippold</a>
+            <a href="s Dr. Dobromil.html" class="purple-button">Dr. Dobromil</a>
+            <a href="s Frau Szabo.html" class="purple-button">Frau Szabo</a>
+            <a href="s Corinna.html" class="purple-button">Corinna</a>
+            <a href="s Justus oder Juhannas.html" class="purple-button">Justus / Juhannas</a>
+            <a href="s Ferdinand, Phillip, Christopher.html" class="purple-button">Ferdinand...</a>
+            <a href="s Liebe Paola.html" class="purple-button">Paola</a>
+            <a href="s Julian.html" class="purple-button">Julian</a>
+            <a href="s Lara.html" class="purple-button">Lara</a>
+            <a href="s David.html" class="purple-button">David</a>
+            <a href="s Vanessa.html" class="purple-button">Vanessa</a>
+            <a href="s Goronsksa.html" class="purple-button">Goronsksa</a>
+            <a href="s Karin.html" class="purple-button">Karin</a>
+            <a href="s Jutta.html" class="purple-button">Jutta</a>
+            <a href="s Meike.html" class="purple-button">Meike</a>
+            <a href="s Leon.html" class="purple-button">Leon</a>
+            <a href="s Clara.html" class="purple-button">Clara</a>
+            <a href="s Dr. Moosberger.html" class="purple-button">Dr. Moosberger</a>
+            <a href="s Liebe Agnieszka.html" class="purple-button">Agnieszka</a>
+            <a href="s Jens.html" class="purple-button">Jens</a>
+            <a href="s liebe maria, lieber timur.html" class="purple-button"> lieber timur</a>
+        </div>
+    </section>
+
+    <section class="section-box">
+        <h2>Sprachbausteine Teil 2</h2>
+        <div class="grid-layout">
+            <a href="s2 Theater für Kinder und Jugendliche.html" class="purple-button">Theater</a>
+            <a href="s2 Im Restaurants.html" class="purple-button">Im Restaurant</a>
+            <a href="s2 Das Fahrrad.html" class="purple-button">Das Fahrrad</a>
+            <a href="s2 Haustieren.html" class="purple-button">Haustieren</a>
+            <a href="s2 Liebesgrüße aus der Kühltruhe.html" class="purple-button">Kühltruhe</a>
+            <a href="s2 Das Schicksal des Braunbären.html" class="purple-button">Braunbären</a>
+            <a href="s2 Ausbildung mit über 30.html" class="purple-button">Ausbildung</a>
+            <a href="s2 der Skipiste.html" class="purple-button">Skipiste</a>
+            <a href="s2 Jugend diskutiert.html" class="purple-button">Jugend diskutiert</a>
+            <a href="s2 Manipulierte Bilder.html" class="purple-button">Bilder</a>
+            <a href="s2 Schwarzarbeit.html" class="purple-button">Schwarzarbeit</a>
+            <a href="s2 Handschrift.html" class="purple-button">Handschrift</a>
+            <a href="s2 Sicherer Schulweg.html" class="purple-button">Schulweg</a>
+            <a href="s2 Höflichkeit.html" class="purple-button">Höflichkeit</a>
+            <a href="s2 Obst und Gemüse.html" class="purple-button">Obst / Gemüse</a>
+            <a href="s2 TV-Bilder.html" class="purple-button">TV-Bilder</a>
+            <a href="s2 Freund des Menschen.html" class="purple-button">Freund</a>
+            <a href="s2 Bio.html" class="purple-button">BIO</a>
+            <a href="s2 Erfolg.html" class="purple-button">Erfolg</a>
+            <a href="s2 Deutschland.html" class="purple-button">Deutschland</a>
+            <a href="s2 Joggen.html" class="purple-button">Joggen</a>
+            <a href="s2 Maßgeschneidert.html" class="purple-button">Maßgeschneidert</a>
+            <a href="s2 Online—Sprachkurse.html" class="purple-button">Sprachkurse</a>
+            <a href="s2 Fische.html" class="purple-button">Fische</a>
+            <a href="s2 Man(n) kocht selbst.html" class="purple-button">Man(n) kocht</a>
+            <a href="s2 Kaffee und Kuchen.html" class="purple-button">Kaffee / Kuchen</a>
+        </div>
+    </section>
+
+    <section class="section-box">
+        <h2>Hören</h2>
+        <div class="grid-layout">
+            <a href="hören teil1.html" class="purple-button">Teil 1</a>
+            <a href="hören teil2.html" class="purple-button">Teil 2</a>
+            <a href="hören teil3.html" class="purple-button">Teil 3</a>
+        </div>
+    </section>
+
+    <section class="section-box">
+        <h2>Schreiben: Beschwerdebrief</h2>
+        <div class="grid-layout">
+            <a href="schreiben2_b2.html" class="purple-button">Fahrradtour</a>
+            <a href="schreiben3_b2.html" class="purple-button">Staubsaugroboter</a>
+            <a href="schreiben4_b2.html" class="purple-button">Wohnen auf Zeit</a>
+            <a href="schreiben5_b2.html" class="purple-button">Autovermietung</a>
+            <a href="schreiben6_b2.html" class="purple-button">Freizeitverein</a>
+            <a href="schreiben7_b2.html" class="purple-button">Engagement</a>
+            <a href="schreiben8_b2.html" class="purple-button">Kursbeschreibung</a>
+            <a href="schreiben9_b2.html" class="purple-button">Hotel</a>
+            <a href="schreiben10_b2.html" class="purple-button">Schmelzkäse</a>
+            <a href="schreiben11_b2.html" class="purple-button">Renovierungskurs</a>
+            <a href="schreiben12_b2.html" class="purple-button">Naturmuseum</a>
+            <a href="schreiben13_b2.html" class="purple-button">Appartement</a>
+            <a href="schreiben14_b2.html" class="purple-button">Backstage Musical</a>
+            <a href="schreiben15_b2.html" class="purple-button">Meine Kiste</a>
+            <a href="schreiben16_b2.html" class="purple-button">Apps</a>
+            <a href="schreiben17_b2.html" class="purple-button">Kultur</a>
+            <a href="schreiben18_b2.html" class="purple-button">Reisebüro</a>
+            <a href="schreiben19_b2.html" class="purple-button">Schlaflos</a>
+            <a href="schreiben20_b2.html" class="purple-button">Kino Sonnental</a>
+        </div>
+    </section>
+
+    <section class="section-box">
+        <h2>Mündlich : teil2: DISKUSSION_und_teil3: Problemlösung</h2>
+        <div class="grid-layout">
+            <a href="rauchen.html" class="purple-button">Rauchen</a>
+            <a href="hochzeit.html" class="purple-button">Hochzeit</a>
+            <a href="Soll_digitales.html" class="purple-button">Soll digitales</a>
+        </div>
+    </section>
+
+</div>
+
+  <script>
+    // الحارس: التحقق من تسجيل الدخول
+    if (sessionStorage.getItem("isLoggedIn") !== "true") {
+        alert("Zugriff verweigert! Bitte geben Sie zuerst den Code ein.");
+        window.location.href = "login.html";
+    }
+
+let pingTimeout;
+let logoutTimer;
+let warningTimer;
+let countdownTimer;
+let lastPing = 0;
+
+const INACTIVITY_LIMIT = 15 * 60 * 1000; // 15 minutes
+const WARNING_BEFORE_LOGOUT = 30 * 1000; // 30 seconds
+const warningBox = document.getElementById("warningBox");
+const countdownEl = document.getElementById("countdown");
+
+function sendPing() {
+    const now = Date.now();
+    if (now - lastPing < 10000) return; 
+    lastPing = now;
+    fetch("/ping").catch(() => {});
+}
+
+function resetTimers() {
+    clearTimeout(pingTimeout);
+    clearTimeout(logoutTimer);
+    clearTimeout(warningTimer);
+    clearInterval(countdownTimer);
+
+    warningBox.style.display = "none"; 
+
+    sendPing();
+    pingTimeout = setTimeout(sendPing, 60 * 1000);
+
+    warningTimer = setTimeout(() => {
+        let remaining = 30;
+        warningBox.style.display = "block";
+        countdownEl.textContent = remaining;
+
+        countdownTimer = setInterval(() => {
+            remaining--;
+            countdownEl.textContent = remaining;
+            if (remaining <= 0) {
+                clearInterval(countdownTimer);
+            }
+        }, 1000);
+    }, INACTIVITY_LIMIT - WARNING_BEFORE_LOGOUT);
+
+    logoutTimer = setTimeout(() => {
+        // مسح الجلسة عند انتهاء الوقت
+        sessionStorage.removeItem("isLoggedIn");
+        fetch("/logout", { method: "POST" })
+          .then(() => window.location.href = "/");
+    }, INACTIVITY_LIMIT);
+}
+
+// Events
+["mousemove", "keydown", "scroll", "click", "touchstart"].forEach(evt => {
+    document.addEventListener(evt, resetTimers);
+});
+
+window.addEventListener("pageshow", sendPing);
+window.addEventListener("beforeunload", sendPing);
+
+resetTimers();
+</script>
+</body>
+</html>

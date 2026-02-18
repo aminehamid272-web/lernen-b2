@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>B2 Prüfung - Beschwerde Baumeister-Betten</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background-color: #e0e0e0; display: flex; flex-direction: column; height: 100vh; }
+        
+        /* الشريط العلوي */
+        .header-top { background-color: #1a2a44; color: white; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #cc0000; }
+        .logo-box { background-color: white; color: #1a2a44; padding: 5px 15px; font-weight: bold; border-radius: 4px; text-transform: uppercase; }
+        .info-top { text-align: right; font-size: 14px; }
+        .timer-highlight { color: #ffcc00; font-weight: bold; font-size: 16px; }
+        .btn-blue { background-color: #0056b3; color: white; border: none; padding: 5px 15px; border-radius: 4px; cursor: pointer; margin-left: 10px; font-weight: bold; text-decoration: none; font-size: 12px;}
+
+        /* تقسيم الشاشة */
+        .main-content { display: flex; flex: 1; overflow: hidden; padding: 15px; gap: 15px; }
+        
+        /* جهة نص الموضوع (اليسار) */
+        .task-side { width: 45%; background: white; padding: 20px; border-radius: 8px; overflow-y: auto; box-shadow: 0 2px 5px rgba(0,0,0,0.1); line-height: 1.5; font-size: 13px; }
+        
+        /* جهة الكتابة (اليمين) */
+        .writing-side { width: 55%; display: flex; flex-direction: column; gap: 10px; }
+        textarea { flex: 1; padding: 15px; border-radius: 8px; border: 1px solid #ccc; font-size: 16px; line-height: 1.6; resize: none; outline: none; }
+        textarea:focus { border-color: #0056b3; box-shadow: 0 0 5px rgba(0,86,179,0.3); }
+
+        /* العداد */
+        .word-counter { background: #1a2a44; color: white; padding: 8px 15px; border-radius: 5px; font-weight: bold; align-self: flex-start; display: flex; gap: 15px; }
+        .warning-text { color: #ffcc00; font-size: 12px; font-weight: normal; align-self: center; }
+
+        .yellow-box { background-color: #ffffcc; border: 1px solid #e6e600; padding: 10px; margin-bottom: 15px; font-size: 13px; border-radius: 5px; font-weight: bold; }
+        
+        /* تصميم الإعلان */
+        .ad-container { border: 1px solid #333; padding: 15px; background: #fff; margin: 10px 0; border-left: 8px solid #1a2a44; }
+        .ad-header { color: #cc0000; font-weight: bold; font-size: 16px; text-align: center; display: block; text-transform: uppercase; margin-bottom: 10px; }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+<div class="header-top">
+    <div class="logo-box">PRÜFUNG</div>
+    <div style="font-weight: bold;">Schreiben: Beschwerdebrief</div>
+    <div class="info-top">
+        Deutsch - B2 | <span class="timer-highlight">Restzeit: <span id="time-display">30:00</span> Min</span>
+        <br>
+        <a href="teil.html" class="btn-blue">SPEICHERN & ZURÜCK</a>
+    </div>
+</div>
+
+<div class="main-content">
+    <div class="task-side">
+        <div class="yellow-box">
+            Zeit: 30 Minuten | Mindestens 150 Wörter
+        </div>
+
+        <div class="ad-container">
+            <span class="ad-header">Nie mehr schlaflos in Deutschland!</span>
+            <p>Gönnen Sie sich ein neues Bett mit einer Komfort-Matratze und Sie schlafen auf Wolken!
+Kommen Sie zum Probeliegen in unsere Schowrooms in 20 deutschen Innenstadten
+Oder bestellen Sie gleich online unter:
+www.baumeister-betten.de</p>
+            <p>Wir bieten Ihnen eine große Auswahl an Betten, Lattenrosten und Matratzen wegen Räumung unsere Lager zu <b>Sonderpreisen</b>!</p>
+            <ul>
+                <li><b>Bettgestelle:</b> aus Holz oder Metall, Einzel oder Doppelbetten von 110 Euro bis 2000 Euro</li>
+                <li><b>Matratzen:</b> Taschenfederkern, komfortschaum oder Kaltschaum je nach Größe 80/200cm, 90/200 cm oder 100/200 cm für
+nur 69 euro bis 489 euro.</li>
+                <li><b>Extra:</b> Beim Kauf einer Matratze entsorgen wir auf Wunsch die alte gleich mit! Bei der kostenlosen Lieferung Ihrer Bestellung
+nimmt der Herold-Fahrer Ihre gebrauchten Teile im Tausch 1:1 gerne mit
+Die Kostenpauschale in Höhe von 15 euro pro Stück für Mitnahme und Entsorgun zahlen Sie bitte in bar bei unserem
+Fahrer</li>
+            </ul>
+            <p style="font-size: 11px;"><b>Kontakt:</b> baumeister-betten@info.de | <b>Hotline:</b> 0800-222333444</p>
+        </div>
+
+        <p>Sie haben bei der Firma <b>Baumeister-Betten</b> eingekauft. Sie sind mit der Qualität und dem Service unzufrieden. Schreiben Sie eine Beschwerde.</p>
+        
+        <p><strong>Behandeln Sie drei der folgenden Punkte:</strong></p>
+        <ul>
+            <li>Beschreiben Sie, warum Sie sich für Produkte dieser Firma entschieden haben.</li>
+            <li>Erklären Sie, warum Sie mit der Warenqualität unzufrieden sind.</li>
+            <li>Beschreiben Sie Ihre Erfahrungen mit dem Service und der Hotline.</li>
+            <li>Vorschläge, wie die Firma kundenfreundlicher werden kann.</li>
+        </ul>
+        
+        <p style="font-size: 11px; border-top: 1px solid #ddd; padding-top: 10px;">
+            <i>* Überlegen Sie eine passende Reihenfolge, Einleitung und Schluss. Vergessen Sie nicht: Absender, Anschrift, Datum, Betreffzeile, Anrede und Schlussformel.</i>
+        </p>
+    </div>
+
+    <div class="writing-side">
+        <div class="word-counter">
+            <span>Wörter: <span id="count">0</span> / 150</span>
+            <span id="limit-msg" class="warning-text"></span>
+        </div>
+        <textarea id="essay" placeholder="Schreiben Sie hier Ihre Beschwerde..."></textarea>
+    </div>
+</div>
+
+<script>
+    const essay = document.getElementById('essay');
+    const count = document.getElementById('count');
+    const limitMsg = document.getElementById('limit-msg');
+
+    // عداد الكلمات
+    essay.addEventListener('input', () => {
+        const text = essay.value.trim();
+        const words = text === "" ? 0 : text.split(/\s+/).length;
+        count.innerText = words;
+
+        if (words >= 150) {
+            count.style.color = "#00ff00";
+            limitMsg.innerText = "Ziel erreicht!";
+        } else {
+            count.style.color = "white";
+            limitMsg.innerText = "";
+        }
+    });
+
+    // المؤقت التنازلي (30 دقيقة)
+    let timeInSeconds = 30 * 60; 
+    const timeDisplay = document.getElementById('time-display');
+
+    const timerInterval = setInterval(() => {
+        let minutes = Math.floor(timeInSeconds / 60);
+        let seconds = timeInSeconds % 60;
+        minutes = minutes < 10 ? '0' + minutes : minutes;
+        seconds = seconds < 10 ? '0' + seconds : seconds;
+        timeDisplay.innerText = `${minutes}:${seconds}`;
+
+        if (timeInSeconds <= 0) {
+            clearInterval(timerInterval);
+            essay.disabled = true;
+            alert("Die Zeit ist abgelaufen!");
+        } else {
+            timeInSeconds--;
+        }
+        if (timeInSeconds < 120) { document.querySelector('.timer-highlight').style.color = "#ff0000"; }
+    }, 1000);
+
+    // حماية الدخول
+    if (sessionStorage.getItem("isLoggedIn") !== "true") { window.location.href = "index.html"; }
+</script>
+
+</body>
+</html>

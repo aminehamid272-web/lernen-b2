@@ -1,0 +1,121 @@
+<style>
+    /* 1. إعداد الخلفية المضيئة (السماء/النجوم) */
+    body {
+        margin: 0;
+        padding: 20px;
+        background-color: #050510; /* لون فضائي داكن جداً */
+        /* تأثير تدرج لوني خفيف كأنها سديم */
+        background-image: radial-gradient(circle at center, #1a1a3a 0%, #050510 70%);
+        color: white;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        min-height: 100vh;
+    }
+
+    /* 2. تحسين البطاقات لتتناسب مع الخلفية */
+    .vocab-container {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+        max-width: 800px;
+        margin: 0 auto;
+        direction: ltr;
+    }
+
+    .vocab-card {
+        background: rgba(255, 255, 255, 0.03); /* شفافية أعلى */
+        border-radius: 20px;
+        padding: 25px;
+        /* إطار خفيف جداً */
+        border: 1px solid rgba(255, 255, 255, 0.08); 
+        transition: all 0.4s ease;
+        /* توهج خفيف للبطاقة نفسها */
+        box-shadow: 0 4px 15px rgba(254, 191, 1, 0.5);
+    }
+
+    /* 3. تأثير إضاءة عند وضع الماوس (Hover) */
+    .vocab-card:hover {
+        transform: translateY(-5px);
+        background: rgba(255, 255, 255, 0.06);
+        border-color: rgba(0, 242, 254, 0.5); /* إطار سماوي مضيء */
+        box-shadow: 0 0 20px rgba(0, 242, 254, 0.2); /* توهج خلفي */
+    }
+
+    /* 4. تنسيق النصوص */
+    .vocab-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 15px;
+    }
+
+    .b2-word {
+        color: #c4d137; /* أخضر نيون */
+        font-weight: bold;
+        font-size: 1.3rem;
+        text-shadow: 0 0 10px rgba(76, 209, 55, 0.5); /* توهج النص */
+    }
+
+    .example-box {
+        background: rgba(0, 0, 0, 0.3);
+        padding: 15px;
+        border-radius: 12px;
+        border-right: 3px solid #4cd137; /* إطار جانبي للمثال */
+    }
+
+    .example-de { color: #f6f6f9; font-style: italic; margin-bottom: 8px; }
+    .example-ar { color: #f8f8f9; font-size: 0.95rem; text-align: right; direction: rtl; }
+
+    /* 5. تجاوب الهاتف */
+    @media (max-width: 600px) {
+        body { padding: 10px; }
+        .vocab-card { padding: 15px; }
+        .b2-word { font-size: 1.1rem; }
+    }
+</style>
+
+<div class="vocab-container">
+    
+    <div class="vocab-card" style="border-left-color: #00f2fe;">
+        <div class="vocab-header">
+            <span class="b2-word">___Soll digitales Unterrichtsmaterial in den Schulen eingesetzt werden?___</span>
+        </div>
+        <div class="example-box">
+            <div class="example-de">Ist der Einsatz von digitalem Unterrichtsmaterial in Schulen sinnvoll?
+In Amerika ist dies teilweise bereits Realität, in Deutschland wird es an einigen Schulen erprobt: Wird der
+flächendeckende Einsatz von elektronischem Unterrichtsmaterial bald Wirklichkeit? Dies scheint noch in
+weiter Ferne zu liegen, auch wenn Buchmessen zunehmend im Zeichen der Digitalisierung stehen.
+Befürworter argumentieren, dass traditionelle Schulbücher bereits auf zusätzliches Material aus dem Internet
+verweisen. Es sei folglich nur konsequent, Lerninhalte über elektronische Bücher zu vermitteln. Dies sei auch
+notwendig, damit die Schule den Anschluss an aktuelle Entwicklungen nicht verliert.
+Dagegen wenden sich die Befürworter gedruckter Schulbücher. Sie argumentieren, dass die Schule kein
+Experimentierfeld für neue Technologien sein sollte und die Methoden sowie Auswirkungen eines breiten
+Einsatzes von E-Books unzureichend erforscht sind. Darüber hinaus sei die Finanzierung eines solchen
+Vorhabens unsicher.
+Sogar die Befürworter stimmen zu, dass der Einsatz von E-Books im Unterricht beachtliche Investitionen
+erfordert. Aber sie sind der Meinung, dass diese Investitionen aufgrund der vielen Vorteile sinnvoll wären. Als
+Verteidigung für E-Books wird angeführt, dass sie schnell und unkompliziert aktualisiert werden können,
+während Schulbücher schnell veralten. Zahlreiche Funktionen unterstützen Schüler beim Lernen:
+Verlinkungen bieten zusätzliche Informationen; die Vorlesefunktion schult das Hörverständnis und
+Notizfunktionen ergänzen und festigen das Gelernte. Da Schüler heute bereits selbstverständlich mit mobilen
+Endgeräten umgehen, fördert der Einsatz digitaler Medien im Unterricht die Medienkompetenz, die kritische
+Fähigkeit und die Selbstorganisation der Schüler, so das Fazit der Befürworter.</div>
+            <div class="example-ar"></div>
+        </div>
+    </div>
+
+    <div class="vocab-card" style="border-left-color: #ff00ff;">
+        <div class="vocab-header">
+            <span class="b2-word">3-Problemlösung</span>
+        </div>
+        <div class="example-box">
+            <div class="example-de">Zum Frühlingsbeginn möchten Sie in Ihrem Stadtviertel einen Flohmarkt organisieren. Sie wollen
+Ihre Nachbarn zum gemeinsamen Organisieren einladen und den Ablauf überlegen. Wie können
+Sie möglichst viele Leute dazu bewegen, mitzumachen? Machen Sie Ihrem Partner oder Ihrer
+Partnerin Vorschläge. Legen Sie gemeinsam ein passendes Datum und geeignete Örtlichkeiten
+fest und besprechen Sie die organisatorischen Details, um die Nachbarn zum Mitmachen zu
+bewegen. Finde Informationen dazu.</div>
+            <div class="example-ar"></div>
+        </div>
+    </div>
+
+</div>

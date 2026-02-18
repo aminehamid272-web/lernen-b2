@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>B2 Deutsch Training - YouTube Sync</title>
+    <style>
+        /* تصميم الصفحة */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: #3b2442; 
+            color: white; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            padding: 20px; 
+            margin: 0;
+        }
+
+        .main-container { 
+            background: #070707; 
+            width: 95%; 
+            max-width: 650px; 
+            border-radius: 20px; 
+            overflow: hidden; 
+            box-shadow: 0 10px 40px rgba(2, 255, 19, 0.95); 
+            border: 1px solid #08b9f9; 
+        }
+
+        /* حاوية الفيديو لجعلها متجاوبة مع الموبايل */
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* نسبة 16:9 */
+            height: 0;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* منطقة النص المترجم */
+        #transcript-container {
+            height: 200px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            background: #272626;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .line {
+            display: none; /* الجمل مخفية في البداية */
+            animation: slideIn 0.4s ease-out;
+        }
+
+        .active { display: block !important; }
+
+        .german-text {
+            font-size: 24px;
+            color: #00ffcc;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .arabic-text {
+            font-size: 20px;
+            color: #ffcc00;
+            direction: rtl;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* --- تعديلات الهاتف لضمان ظهور الفيديو بشكل قريب وواضح --- */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px; /* تقليل الحواف الخارجية */
+            }
+
+            .main-container {
+                width: 100%; /* جعل الحاوية تأخذ كامل عرض شاشة الهاتف */
+                max-width: none; /* إلغاء الحد الأقصى في الهاتف */
+                border-radius: 10px; /* تقليل انحناء الزوايا ليناسب الشاشة الصغيرة */
+            }
+
+            #transcript-container {
+                height: auto; /* ترك الارتفاع يتحدد حسب النص */
+                min-height: 150px;
+                padding: 20px 15px;
+            }
+
+            .german-text {
+                font-size: 1.2rem; /* تصغير الخط قليلاً ليناسب العرض */
+                margin-bottom: 10px;
+            }
+
+            .arabic-text {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+
+<body oncontextmenu="return false;" oncopy="return false;" oncut="return false;">
+
+<div class="main-container">
+    <div class="video-wrapper">
+        <div id="player"></div>
+    </div>
+
+    <div id="transcript-container">
+        <div id="transcript-content">
+            
+            <div class="line" data-time="0">
+                <div class="german-text">Heute geht es um das Thema "Leben in der Stadt und auf dem Land". Was sind die Vor- und Nachteile? </div>
+                <div class="arabic-text">اليوم الموضوع هو "الحياة في المدينة والريف". ما هي المزايا والعيوب؟</div>
+            </div>
+
+            <div class="line" data-time="8">
+                <div class="german-text">Diese Diskussion passt besonders gut, um sich für Goethe B1 B2 oder C1 vorzubereiten. Zuallererst.</div>
+                <div class="arabic-text">هذا النقاش مناسب بشكل خاص للتحضير لاختبارات جوته B1 و B2 أو C1. في المقام الأول </div>
+            </div>
+
+            <div class="line" data-time="17">
+                <div class="german-text">muss man sagen, dass in den Städten die Infrastruktur grundsätzlich besser ausgebaut ist.</div>
+                <div class="arabic-text">يجب القول إن البنية التحتية في المدن بشكل عام أكثر تطوراً. </div>
+            </div>
+
+            <div class="line" data-time="25">
+                <div class="german-text">Das heißt, es gibt zum Beispiel den öffentlichen Verkehr mit Bus U-Bahn oder Straßenbahn.</div>
+                <div class="arabic-text">هذا يعني، على سبيل المثال، وجود وسائل النقل العام مثل الحافلة والمترو أو الترام،</div>
+            </div>
+
+            <div class="line" data-time="32">
+                <div class="german-text">dann gibt es auch mehr Gesundheitseinrichtungen, wie zum Beispiel Krankenhäuser oder Arztpraxen.</div>
+                <div class="arabic-text">ثم هناك أيضًا المزيد من المرافق الصحية، مثل المستشفيات أو عيادات الأطباء،</div>
+            </div>
+
+            <div class="line" data-time="39">
+                <div class="german-text">und man findet auch öfter Polizeistationen oder Feuerwehrstationen. Dadurch, dass die </div>
+                <div class="arabic-text">وأيضا تجد في كثير من الأحيان مراكز للشرطة أو مراكز الإطفاء. بسبب ذلك، فإن ال... </div>
+            </div>
+
+            <div class="line" data-time="47">
+                <div class="german-text">Städte dichter bevölkert sind, ergeben sich Vorteile und auch Nachteile. Durch die höhere </div>
+                <div class="arabic-text">كلما كانت المدن أكثر كثافة سكانية، تنشأ مزايا وأيضًا عيوب. بسبب الزيادة في...</div>
+            </div>
+
+             <div class="line" data-time="54">
+                <div class="german-text">Bevölkerungsdichte ist es auch lauter als auf dem Land. Wenn auf den Straßen mehr</div>
+                <div class="arabic-text">كثافة السكان أعلى أيضًا مقارنة بالريف. عندما يكون هناك المزيد من الناس في الشوارع </div>
+            </div>
+
+            <div class="line" data-time="61">
+                <div class="german-text">Autos fahren und die Häuser dichter aneinander gebaut sind, ergeben sich Lärmprobleme sowie </div>
+                <div class="arabic-text">قيادة السيارات وبناء المنازل بشكل متقارب يؤدي إلى مشاكل في الضوضاء بالإضافة إلى </div>
+            </div>
+
+            <div class="line" data-time="70">
+                <div class="german-text"> andere Umweltverschmutzungen, wie zum Beispiel Luftverschmutzung. Die Luftverschmutzung ist ein </div>
+                <div class="arabic-text">تلوثات بيئية أخرى، مثل تلوث الهواء. تلوث الهواء هو،</div>
+            </div>
+
+             <div class="line" data-time="78">
+                <div class="german-text">Problem, dass in manchen Städten sehr gravierend sein kann. Das heißt also,</div>
+                <div class="arabic-text">هو مشكلة يمكن أن تكون خطيرة جدًا في بعض المدن. هذا يعني،</div>
+            </div>
+
+            <div class="line" data-time="83">
+                <div class="german-text">dass bestimmte gesundheitliche Probleme in manchen städtischen Regionen öfter anzutreffen </div>
+                <div class="arabic-text">أن بعض المشاكل الصحية معينة أكثر شيوعًا في بعض المناطق الحضرية</div>
+            </div>
+
+            <div class="line" data-time="91">
+                <div class="german-text">sind. Die hohe Bevölkerungsdichte bringt aber auch Vorteile mit sich. So gibt es in den .</div>
+                <div class="arabic-text">. ولكن الكثافة السكانية العالية تجلب أيضًا مزايا. فهناك في ال</div>
+            </div>
+
+            <div class="line" data-time="96">
+                <div class="german-text">Städten mehr Unterhaltungsmöglichkeiten, weil eben mehr Menschen in dieser Zone wohnen.</div>
+                <div class="arabic-text">المدن توفر المزيد من وسائل الترفيه، لأن المزيد من الناس يعيشون في هذه المنطقة.</div>
+            </div>
+
+            <div class="line" data-time="106">
+                <div class="german-text">Man kann einfacher ins Kino gehen, es gibt mehr Auswahl bei den Restaurants und auch andere </div>
+                <div class="arabic-text">يمكنك الذهاب إلى السينما بسهولة أكبر، هناك المزيد من الخيارات في المطاعم وأيضًا خيارات أخرى.</div>
+            </div>
+
+            <div class="line" data-time="113">
+                <div class="german-text">Unterhaltungsmöglichkeiten sind zahlreicher in den Städten als auf dem Land. Das heißt, dass auch das </div>
+                <div class="arabic-text">فرص الترفيه أكثر عدداً في المدن منها في الريف. هذا يعني أن أيضاً ال </div>
+            </div>
+
+            <div class="line" data-time="122">
+                <div class="german-text">Kulturangebot in Städten meistens reicher ist. Man kann einfacher ins Theater oder in die Oper gehen </div>
+                <div class="arabic-text">العروض الثقافية في المدن غالبًا ما تكون أكثر ثراءً. يمكن للمرء الذهاب إلى المسرح أو الأوبرا بسهولة أكبر.</div>
+            </div>
+
+            <div class="line" data-time="130">
+                <div class="german-text">oder andere kulturelle Veranstaltungen ansehen. Auf der anderen Seite gibt es auf dem Land </div>
+                <div class="arabic-text">أو حضور فعاليات ثقافية أخرى. من ناحية أخرى، هناك في الريف</div>
+            </div>
+
+            <div class="line" data-time="137">
+                <div class="german-text">natürlich mehr Natur und das kann in den Städten nicht so leicht wettgemacht werden. Zwar gibt es </div>
+                <div class="arabic-text">بالطبع المزيد من الطبيعة وهذا لا يمكن تعويضه بسهولة في المدن. ومع ذلك، هناك </div>
+            </div>
+
+            <div class="line" data-time="145">
+                <div class="german-text">in den Städten Parks; aber trotzdem ist das kein Vergleich zur natürlichen Umgebung auf dem Land. </div>
+                <div class="arabic-text">في المدن هناك حدائق؛ لكن مع ذلك لا يمكن مقارنة ذلك بالبيئة الطبيعية في الريف.</div>
+            </div>
+
+            <div class="line" data-time="155">
+                <div class="german-text">Zum Stichwort "Umgebung" fällt mir noch ein, dass auch die Architektur eine große Rolle spielt. So </div>
+                <div class="arabic-text">بالنسبة لكلمة "البيئة"، يخطر في بالي أيضًا أن الهندسة المعمارية تلعب دورًا كبيرًا. </div>
+            </div>
+
+            <div class="line" data-time="162">
+                <div class="german-text">kann die Architektur und das Stadtbild positiv oder negativ zum eigenen Wohlbefinden beitragen. </div>
+                <div class="arabic-text">بهذه الطريقة يمكن للعمارة وصورة المدينة أن تساهم إيجابيًا أو سلبيًا في رفاهية الفرد.</div>
+            </div>
+
+            <div class="line" data-time="171">
+                <div class="german-text">Es kann auch sein, dass die Kriminalität in städtischen Ballungsräumen höher ist als</div>
+                <div class="arabic-text">قد يكون من الممكن أيضًا أن تكون الجريمة في المناطق الحضرية المكتظة بالسكان أعلى من </div>
+            </div>
+
+            <div class="line" data-time="179">
+                <div class="german-text">in den Dörfern. Dadurch, dass in städtischen Ballungsräumen aber wiederum viele verschiedene </div>
+                <div class="arabic-text">في القرى. ومع ذلك، في المناطق الحضرية المزدحمة هناك العديد من الأشياء المختلفة.</div>
+            </div>
+
+            <div class="line" data-time="186">
+                <div class="german-text">Menschen wohnen, kann man auch leichter mit unterschiedlichen Bevölkerungsgruppen </div>
+                <div class="arabic-text">يمكن للناس السكن، ويمكن أيضًا التعايش بسهولة أكبر مع مجموعات سكانية مختلفة.</div>
+            </div>
+
+            <div class="line" data-time="193">
+                <div class="german-text">in Kontakt kommen. Wenn man dieses Bedürfnis hat, dann könnte es sein, dass das Leben auf </div>
+                <div class="arabic-text">التواصل. إذا كان لديك هذه الحاجة، فقد يكون أن الحياة على</div>
+            </div>
+
+            <div class="line" data-time="200">
+                <div class="german-text">dem Land etwas zu ruhig ist. Das Leben auf dem Land könnte für manche Leute möglicherweise etwas </div>
+                <div class="arabic-text">أن تكون الحياة في الريف هادئة بعض الشيء. قد تكون الحياة في الريف بالنسبة لبعض الناس ربما قليلاً</div>
+            </div>
+
+            <div class="line" data-time="208">
+                <div class="german-text">einsam sein. Ein anderes Stichwort ist "Bildung". Viele Bildungseinrichtungen wie zum Beispiel </div>
+                <div class="arabic-text">أن تكون وحيدًا قليلاً. كلمة مفتاحية أخرى هي "التعليم". العديد من المؤسسات التعليمية مثل على سبيل المثال</div>
+            </div>
+
+            <div class="line" data-time="216">
+                <div class="german-text">Schulen oder Universitäten sind meistens in den Städten und nicht auf dem Land. Das heißt also, </div>
+                <div class="arabic-text">المدارس أو الجامعات تكون غالبًا في المدن وليست في الريف. وهذا يعني،</div>
+            </div>
+
+            <div class="line" data-time="225">
+                <div class="german-text">dass man oft aus Bildungsgründen in eine Stadt ziehen muss. Auch wenn es heutzutage viele </div>
+                <div class="arabic-text">أن الإنسان غالباً ما يضطر للانتقال إلى مدينة لأسباب تعليمية. حتى وإن كان هناك اليوم العديد</div>
+            </div>
+
+            <div class="line" data-time="232">
+                <div class="german-text">Online-Angebote von Universitäten gibt, ziehen doch die meisten Studenten in die Nähe einer </div>
+                <div class="arabic-text">نظرًا لتوفر العروض عبر الإنترنت من الجامعات، فإن معظم الطلاب ينتقلون إلى قرب من</div>
+            </div>
+
+            <div class="line" data-time="240">
+                <div class="german-text">Universität. Dies führt mich zum nächsten Thema "Verkehr". Wenn man in einer Stadt wohnt, </div>
+                <div class="arabic-text">الجامعة. هذا يقودني إلى الموضوع التالي "النقل". عندما تعيش في مدينة</div>
+            </div>
+
+             <div class="line" data-time="247">
+                <div class="german-text">dann braucht man meistens nicht allzu lange zu seinem Studier- oder Arbeitsort. Außerdem ist man </div>
+                <div class="arabic-text">عندها لا يحتاج المرء عادة إلى وقت طويل للوصول إلى مكان دراسته أو عمله. بالإضافة إلى ذلك، يكون المرء...</div>
+            </div>
+
+             <div class="line" data-time="255">
+                <div class="german-text">nicht unbedingt auf ein Auto angewiesen, weil man auch mit den öffentlichen Verkehrsmitteln </div>
+                <div class="arabic-text">ليس بالضرورة الاعتماد على سيارة، لأن المرء يمكنه أيضًا استخدام وسائل النقل العامة</div>
+            </div>
+
+             <div class="line" data-time="261">
+                <div class="german-text">fahren kann. Umgekehrt ist dies auf dem Land nicht so leicht möglich. Zwar gibt es meistens </div>
+                <div class="arabic-text">يمكن القيادة. في المقابل، هذا ليس سهلاً في المناطق الريفية. على الرغم من وجود غالبًا </div>
+            </div>
+
+             <div class="line" data-time="268">
+                <div class="german-text">Busverbindungen auf dem Land, jedoch sind die Intervalle oft sehr lang, deshalb sind die meisten </div>
+                <div class="arabic-text">وصلات الحافلات في المناطق الريفية، لكن الفواصل الزمنية غالبًا ما تكون طويلة جدًا، لذلك فإن معظمها </div>
+            </div>
+
+             <div class="line" data-time="276">
+                <div class="german-text">Leute - wenn sie in Dörfern wohnen - auf ihr Auto angewiesen, und es kann durchaus anstrengend sein, </div>
+                <div class="arabic-text">الناس - إذا كانوا يعيشون في القرى - يعتمدون على سياراتهم، وقد يكون ذلك مرهقًا بالفعل،</div>
+            </div>
+
+             <div class="line" data-time="283">
+                <div class="german-text">jede einzelne Strecke selbst mit dem Auto fahren zu müssen anstatt in einem Zug oder im Bus sitzen </div>
+                <div class="arabic-text">اضطرار قيادة كل جزء من الطريق بالسيارة بنفسك بدلاً من الجلوس في القطار أو الحافلة.</div>
+            </div>
+
+             <div class="line" data-time="292">
+                <div class="german-text">zu können. Diesen verschiedenen Gründen für ein Leben in der Stadt kann man entgegenstellen, dass </div>
+                <div class="arabic-text">أنّ هذه الأسباب المختلفة للعيش في المدينة يمكن مواجهتها بأنّ </div>
+            </div>
+
+             <div class="line" data-time="300">
+                <div class="german-text">wiederum viele Leute gerne in Ruhe und in der Natur leben möchten und nicht allzu viel Kontakt </div>
+                <div class="arabic-text"> أن العديد من الناس يرغبون في العيش بسلام وفي الطبيعة، وألا يكون لديهم اتصال كبير.</div>
+            </div>
+
+             <div class="line" data-time="307">
+                <div class="german-text">zu anderen Leuten benötigen. Die Nähe zur Natur, mehr Platz für die Familie, zum Beispiel auch </div>
+                <div class="arabic-text">إلى أشخاص آخرين. القرب من الطبيعة، المزيد من المساحة للعائلة، على سبيل المثال أيضا</div>
+            </div>
+
+             <div class="line" data-time="315">
+                <div class="german-text">billigere Häuser, sind eine der Gründe, warum Leute gerne auf dem Land wohnen. Oft hört man, </div>
+                <div class="arabic-text">المنازل الأرخص هي أحد الأسباب التي تجعل الناس يفضلون العيش في الريف. غالبًا ما يسمع،</div>
+            </div>
+
+             <div class="line" data-time="322">
+                <div class="german-text">dass Jugendliche lieber in die Städte ziehen, weil dort mehr los ist und weil es mehr Arbeits- und </div>
+                <div class="arabic-text">أن الشباب يفضلون الانتقال إلى المدن لأنها أكثر نشاطًا وحيث يوجد المزيد من فرص العمل و</div>
+            </div>
+
+             <div class="line" data-time="330">
+                <div class="german-text">Studienangebote gibt. Auf der anderen Seite ziehen manche Rentner oder Familien lieber auf das Land, </div>
+                <div class="arabic-text">هناك عروض دراسية. من ناحية أخرى، يفضل بعض المتقاعدين أو العائلات الانتقال إلى الريف،</div>
+            </div>
+
+             <div class="line" data-time="337">
+                <div class="german-text">weil die dortige Umgebung besser zu ihren eigenen Präferenzen passt. Ein wichtiges Thema sind auch </div>
+                <div class="arabic-text">لأن البيئة هناك تتناسب بشكل أفضل مع تفضيلاتهم الشخصية. موضوع مهم أيضًا هو</div>
+            </div>
+
+             <div class="line" data-time="345">
+                <div class="german-text">die Preise. In der Stadt sind viele Dinge teurer als auf dem Land, unter anderem die Grundstücke </div>
+                <div class="arabic-text">الأسعار. في المدينة العديد من الأشياء أغلى مما هي عليه في الريف، من ضمنها الأراضي</div>
+            </div>
+
+             <div class="line" data-time="353">
+                <div class="german-text">und die Häuser, auch die Mieten sind in den Städten meistens bedeutend höher als auf dem Land </div>
+                <div class="arabic-text">والبيوت، وكذلك الإيجارات في المدن غالباً ما تكون أعلى بكثير منها في الريف.</div>
+            </div>
+
+             <div class="line" data-time="359">
+                <div class="german-text"> Für manche ist wiederum das Thema "Anonymität" sehr wichtig. In den Städten </div>
+                <div class="arabic-text"> بالنسبة للبعض، موضوع "الخصوصية" مهم جدًا. في المدن </div>
+            </div>
+
+             <div class="line" data-time="366">
+                <div class="german-text">ist das Leben meistens anonymer als auf dem Land, in den Dörfern kennt man sich meistens sehr gut. </div>
+                <div class="arabic-text">الحياة في المدن غالبًا ما تكون أكثر تمويهًا من الحياة في الريف، حيث يعرف الناس بعضهم البعض جيدًا في القرى.</div>
+            </div>
+
+             <div class="line" data-time="373">
+                <div class="german-text">Für manche Leute ist das entweder eine Belastung oder ein großer Vorteil. Es kommt ganz darauf an, </div>
+                <div class="arabic-text">لبعض الناس، هذا إما عبء أو ميزة كبيرة. الأمر يعتمد كليًا على،</div>
+            </div>
+
+             <div class="line" data-time="380">
+                <div class="german-text">was eine Person in welcher Umgebung haben möchte. So muss schlussendlich jeder für sich </div>
+                <div class="arabic-text">ما يرغب شخص ما في الحصول عليه في أي بيئة. لذا يجب في النهاية على كل شخص أن </div>
+            </div>
+
+             <div class="line" data-time="387">
+                <div class="german-text">selbst herausfinden, welche Umgebung besser zu einem selbst passt. Das waren einige der </div>
+                <div class="arabic-text">اكتشف بنفسك أي بيئة تناسبك أكثر. كانت هذه بعض من</div>
+            </div>
+
+             <div class="line" data-time="394">
+                <div class="german-text">Vorteile und Nachteile des Lebens in der Stadt oder auf dem Land. Jetzt kannst du mit mir üben </div>
+                <div class="arabic-text">مزايا وعيوب العيش في المدينة أو في الريف. الآن يمكنك التمرن معي.</div>
+            </div>
+
+             <div class="line" data-time="400">
+                <div class="german-text"> Welche anderen Vor und Nachteile fallen dir noch ein? Schreibe es in die Kommentare!</div>
+                <div class="arabic-text">ما هي المزايا والعيوب الأخرى التي تخطر ببالك؟ اكتبها في التعليقات!</div>
+            </div>
+</div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+    var player;
+    var lines;
+
+    // وظيفة تشغيل يوتيوب
+    function onYouTubeIframeAPIReady() {
+        player = new YT.Player('player', {
+            videoId: '1RM2zEJ_9R8', // استبدل هذا بـ ID الفيديو الخاص بك
+            playerVars: {
+                'autoplay': 0,
+                'rel': 0,
+                'showinfo': 0
+            },
+            events: {
+                'onStateChange': onPlayerStateChange
+            }
+        });
+    }
+
+    function onPlayerStateChange(event) {
+        if (event.data == YT.PlayerState.PLAYING) {
+            lines = document.querySelectorAll('.line');
+            setInterval(updateTranscript, 300); // تحديث المزامنة كل 300 مللي ثانية
+        }
+    }
+
+    function updateTranscript() {
+        if (!player || !player.getCurrentTime) return;
+        
+        var currentTime = player.getCurrentTime();
+        
+        lines.forEach((line, index) => {
+            var lineTime = parseFloat(line.getAttribute('data-time'));
+            var nextLineTime = lines[index + 1] ? parseFloat(lines[index + 1].getAttribute('data-time')) : 99999;
+
+            if (currentTime >= lineTime && currentTime < nextLineTime) {
+                lines.forEach(l => l.classList.remove('active'));
+                line.classList.add('active');
+            }
+        });
+    }
+
+    // حماية إضافية ضد أزرار المطورين F12
+    document.onkeydown = function(e) {
+        if (e.keyCode == 123 || (e.ctrlKey && e.shiftKey && (e.keyCode == 73 || e.keyCode == 74))) {
+            return false;
+        }
+    };
+</script>
+
+</body>
+</html>
